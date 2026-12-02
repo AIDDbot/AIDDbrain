@@ -1,2 +1,50 @@
 # AIDDbrain
-Living project knowledge for humans and AI agents.
+
+**Living knowledge for AI-driven software development.**
+
+AIDDbrain turns project documents into an evolving wiki with traceable sources. It gives AI agents reliable context and helps humans understand the business, technology, and processes of a project.
+
+> [!TIP]
+> **Knowledge for agents. Understanding for humans.**
+> Explore the Markdown wiki or request interactive HTML explainers for any topic.
+
+## How it works
+
+```mermaid
+flowchart LR
+    S[Project Documents] --> A[AIDDbrain Skills]
+    A <--> W[Living Wiki]
+    W --> G[AI Agents]
+    W --> E[Knowledge Explorer]
+    W --> X[Explainers]
+    X --> E
+    E --> H[Humans]
+```
+
+## Design principles
+
+- **Local-first:** use your own AI harness, agents, and models.
+- **File-based:** store knowledge in open formats compatible with Git and Obsidian.
+- **Skills-driven:** extend your AI tools without a new AI platform.
+- **Methodology-agnostic:** work with your existing development process.
+
+> [!NOTE]
+> **AI when necessary, code when possible.**
+> Use AI for semantic operations and deterministic scripts for everything else where possible.
+
+## Documentation
+
+| Document | Purpose |
+| --- | --- |
+| [Brief](docs/brief.md) | Product vision and scope. |
+| [Glossary](docs/glossary.md) | Domain terminology. |
+| [Blueprint](docs/blueprint.md) | Architecture and technology stack. |
+
+Inspired by Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
+
+> [!IMPORTANT]
+> AIDDbrain is under development. The foundational documents describe the planned product.
+
+## Author and license
+
+Created by [Alberto Basalo](https://albertobasalo.dev/). Released under the [MIT License](LICENSE).

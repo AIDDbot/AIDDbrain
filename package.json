@@ -1,0 +1,26 @@
+{
+  "name": "aiddbrain",
+  "version": "0.1.0",
+  "description": "A living knowledge base for AI-driven software development.",
+  "private": true,
+  "license": "MIT",
+  "author": {
+    "name": "Alberto Basalo",
+    "url": "https://albertobasalo.dev/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AIDDbot/AIDDbrain.git"
+  },
+  "homepage": "https://github.com/AIDDbot/AIDDbrain#readme",
+  "bugs": {
+    "url": "https://github.com/AIDDbot/AIDDbrain/issues"
+  },
+  "keywords": [
+    "ai-driven-development",
+    "knowledge-base",
+    "wiki",
+    "agent-skills",
+    "explainers"
+  ]
+}
