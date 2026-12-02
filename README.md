@@ -2,6 +2,8 @@
 
 **Living knowledge for AI-driven software development.**
 
+[AIDDbrain repository on GitHub](https://github.com/AIDDbot/AIDDbrain)
+
 AIDDbrain turns project documents into an evolving wiki with traceable sources. It gives AI agents reliable context and helps humans understand the business, technology, and processes of a project.
 
 > [!TIP]
