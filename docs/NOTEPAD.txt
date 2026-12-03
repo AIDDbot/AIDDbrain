@@ -9,7 +9,7 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se preparó la primera release de AIDDbrain a partir de la versión 0.1.0 de package.json. El changelog registra la ingesta bajo 0.1.0 y el SDLC alfa documenta el procedimiento de publicación.
+Se publicó AIDDbrain v0.1.0 en GitHub a partir de la versión de package.json. La etiqueta anotada apunta a f883696. Pasaron las siete pruebas de Bun, el chequeo de TypeScript y la compilación. El SDLC alfa documenta el procedimiento de publicación.
 
 To be done
 ----------
