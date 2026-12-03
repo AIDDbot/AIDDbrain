@@ -10,7 +10,7 @@
 | Entidad | Qué es | Vida |
 |---|---|---|
 | **Intent** | El porqué: un problema del usuario o una necesidad técnica. | Temporal: se cierra cuando el problema está resuelto. |
-| **Spec** | El cómo: una parte del sistema, con sus límites, sus datos y sus reglas. | Permanente: vive con el código y cambia con versiones SemVer. |
+| **Spec** | El cómo: una parte del sistema, con sus límites, sus datos y sus reglas. | Permanente: vive con el código. Cada revisión tiene su propio ciclo y usa una versión SemVer. |
 | **Requisito EARS** | La regla: un comportamiento concreto de una spec, con la sintaxis EARS. | Permanente, dentro de su spec. |
 | **Archivo `.feature`** | La prueba: los escenarios de un requisito, en Gherkin. El Gherkin **no se ejecuta**: el código de las pruebas se genera directamente a partir de él. | Permanente. |
 | **Escenario** | Un caso concreto (Given / When / Then) dentro de un `.feature`. | Permanente. |
@@ -96,17 +96,19 @@ Intents and specs use three lifecycle states.
 
 | State | Intent | Spec |
 | --- | --- | --- |
-| `draft` | The intent is under review. | The spec is in design. |
-| `active` | Work on the intent is in progress. | The spec guides implementation. |
-| `closed` | Work on the intent has ended. | The spec is obsolete or has a replacement. |
+| `draft` | The intent is under review. | An intent creates the spec or opens a revision of it. |
+| `active` | Work on the intent is in progress. | Implementation and verification of the revision are in progress. |
+| `closed` | Work on the intent has ended. | Work on the revision has ended. The resolution identifies the outcome. |
 
 Cuando una entidad pasa a `closed`, el campo `resolution` dice por qué:
 
 | `resolution` | Significado | Se usa en |
 |---|---|---|
-| `completed` | Se resolvió y se verificó. | Intent |
+| `completed` | Se implementó y se verificó. | Intent, spec |
 | `dropped` | Se descartó antes de terminar. | Intent, spec |
 | `superseded` | Otra versión u otro diseño la reemplazó. | Spec |
+
+A spec closed as `completed` remains the reference for the behavior it documents. When a later intent changes the same spec, keep its ID, add the new intent to `intent_ids`, set the status to `draft`, and remove the previous `resolution`. Apply SemVer to the new revision. Set the status to `active` when implementation or verification starts.
 
 ## 6. Frontmatter
 
@@ -132,8 +134,8 @@ resolution:              # solo si closed: completed | dropped
 id: S0001
 slug: login-user
 type: domain             # domain | technical-chore (🧪 ¿los mismos tipos que el intent?)
-status: active           # draft | active | closed
-resolution:              # solo si closed: superseded | dropped
+status: draft            # draft | active | closed
+resolution:              # solo si closed: completed | dropped | superseded
 version: 1.0.0           # SemVer
 intent_ids: [I0001]      # intents que la crearon o la cambiaron
 ---
@@ -200,6 +202,15 @@ Give the implementer the intent, the affected specs, and access to this procedur
 - Record how easy it is to find the `.feature` file from a requirement ID and to find the requirement from the file. Record where scenarios repeat setup, actions, or results.
 - Keep one file per criterion if the repetition is mainly in the setup and each file makes sense on its own. If readers must open several files to understand one action and its related results, consider defining named groups of criteria in the spec. Use each group's slug in its `.feature` file name and link the scenarios to the criteria they verify.
 - Keep the limit of nine criteria per spec. Use the number of criteria that the behavior needs.
+
+## 9. Finalize a spec change
+
+1. Review the diff for the spec and intent pair. Check that the implementation, spec, requirement IDs, and applicable `.feature` files agree. Check `intent_ids` and apply SemVer to the spec version if the change requires it.
+2. Verify the final revision. Run the applicable tests, type checks, and builds. For a skill, run the end-to-end eval in the target harness. If the repository is a suitable target, also test the skill in the repository itself. Confirm that the run preserves the original sources and keep local test data out of the integration changes.
+3. Record the results in the spec's Verification section by qualified requirement ID. Identify the revision or skill version tested and the harness used when applicable. Retain earlier results as historical evidence. If a required check fails or cannot run, report it and leave the change pending.
+4. On the implementation branch, set the verified spec revision to `closed` with resolution `completed`. For a discarded or replaced spec, use the resolution from section 5. For a replacement, link to the current spec or design. Close the intent as `completed` when its full scope has been implemented and verified. For an intent that affects several specs, check all of them before closing the intent.
+5. Add a short entry under `Unreleased` in the project changelog for changes that affect users. Use the existing changelog, or create `CHANGELOG.md` at the repository root for the first entry. Describe the effect on users. Keep verification evidence in the spec. At release, move the entries to a section for the product version. Use the spec version for the spec revision.
+6. Review the integration diff and report the evidence and any remaining work. Include the implementation, verification evidence, final spec status, and applicable changelog entry in the same integration change. Follow the repository's rules for authorization, commits, pushes, and merges. After an authorized merge, verify that the expected changes are present on the integration branch and update the session notes.
 
 ## Abierto
 

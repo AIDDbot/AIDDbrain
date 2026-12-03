@@ -36,6 +36,7 @@ Follow the blueprint and use glossary terms. Keep the documents complementary.
 
 ## Communication and Completion
 
+- Follow [Finalize a spec change](docs/alfa/SDLC-SDD.md#9-finalize-a-spec-change). Close the verified spec revision on its branch and record user-visible changes under `Unreleased` in the changelog. Merge only when the user requests it.
 - Use Spanish for discussion and the session notes. Use English for other repository artifacts.
 - Follow ASD-STE100 for documentation and instructions.
 - Use [NOTEPAD.txt](docs/NOTEPAD.txt) for session handoff. Follow the instructions in the file.
