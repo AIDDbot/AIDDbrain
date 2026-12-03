@@ -1,0 +1,178 @@
+# SDLC guiado por specs (Spec-Driven Development)
+
+> El modelo de documentos del ciclo de vida: entidades, relaciones, identificadores, estados y frontmatter.
+> **Este documento manda.** Si otro documento dice otra cosa, gana este.
+> Las partes marcadas con 🧪 están en experimento. El desglose y las plantillas de cada documento llegan después.
+> Todos los documentos: [README.md](../../README.md)
+
+## 1. Entidades
+
+| Entidad | Qué es | Vida |
+|---|---|---|
+| **Intent** | El porqué: un problema del usuario o una necesidad técnica. | Temporal: se cierra cuando el problema está resuelto. |
+| **Spec** | El cómo: una parte del sistema, con sus límites, sus datos y sus reglas. | Permanente: vive con el código y cambia con versiones SemVer. |
+| **Requisito EARS** | La regla: un comportamiento concreto de una spec, con la sintaxis EARS. | Permanente, dentro de su spec. |
+| **Archivo `.feature`** | La prueba: los escenarios de un requisito, en Gherkin. El Gherkin **no se ejecuta**: el código de las pruebas se genera directamente a partir de él. | Permanente. |
+| **Escenario** | Un caso concreto (Given / When / Then) dentro de un `.feature`. | Permanente. |
+
+## 2. Relaciones
+
+```mermaid
+graph LR
+    Intent[Intent] -->|origina o cambia 0..N| Spec[Spec]
+    Spec -->|define 0..9| Req[Requisito EARS]
+    Req -->|se describe en 0..1| Feature[Archivo .feature]
+    Feature -->|contiene 1..N| Scenario[Escenario]
+    Spec -.->|agrupa 0..N| Feature
+```
+
+| Relación | Cardinalidad | Nota |
+|---|---|---|
+| Intent → Spec | 0..N en los dos sentidos | **Es el núcleo del modelo.** El impacto decide cuántas specs (sección 3). Un intent puede cambiar varias specs. Una spec cambia con muchos intents a lo largo del tiempo. |
+| Spec → Requisito EARS | 0..9 | Una spec técnica no tiene requisitos. |
+| Requisito EARS → `.feature` | 0..1 | Cada requisito tiene, como máximo, un `.feature`. |
+| Spec → `.feature` | 0..N | 🧪 En experimento. Solo un intent `feat` con impacto `medium` o `high` crea `.feature` (sección 3). |
+| `.feature` → Escenario | 1..N | Un `.feature` tiene al menos un escenario. |
+
+## 3. Impacto y tipo
+
+Dos campos del intent deciden qué documentos hacen falta:
+
+- El **impacto** (`impact`) decide cuántas specs.
+- El **tipo** (`type`) y el impacto deciden si hay `.feature`.
+
+### Impacto: cuántas specs
+
+El impacto mide el **alcance**: cuántas partes del sistema (specs) toca el cambio.
+
+| `impact` | Specs | Cuándo | Ejemplos |
+|---|---|---|---|
+| `low` | 0 | Cambio trivial. Se resuelve directamente. | Cambiar el color de un botón. Cambiar el texto de un log. Extraer un bucle a una función. |
+| `medium` | 1 | El cambio toca una parte del sistema. | Un comportamiento nuevo en una parte. |
+| `high` | 2 o más | El cambio toca varias partes. | Un cambio que cruza varias partes del sistema. |
+
+### Tipo: los tipos de Conventional Commits
+
+Así el intent y sus commits usan las mismas palabras.
+
+| `type` | Qué es |
+|---|---|
+| `feat` | Comportamiento nuevo. |
+| `fix` | Corrección de un fallo. |
+| `refactor` | Cambio de código sin cambiar el comportamiento. |
+| `chore` | Mantenimiento: librerías, configuración, herramientas. |
+
+### Qué documentos crea cada intent
+
+Solo un intent `feat` con impacto `medium` o `high` crea archivos `.feature`.
+
+| `type` \ `impact` | `low` | `medium` | `high` |
+|---|---|---|---|
+| `feat` | Sin spec. | 1 spec y sus `.feature`. | Varias specs y sus `.feature`. |
+| `fix`, `refactor`, `chore` | Sin spec. | 1 spec. | Varias specs. |
+
+### Matices
+
+- **Alcance, no riesgo.** Un cambio en una sola spec puede ser delicado (por ejemplo, en seguridad). Si el riesgo importa, será otro campo. Hoy no existe.
+- **El impacto es una estimación.** Se decide al escribir el intent, antes de saber qué specs toca. Se ajusta durante el análisis, mientras el intent está en `draft`.
+- **Recomendación para `fix`:** no crea `.feature`, pero puede añadir un escenario a un `.feature` que ya existe. Un fallo suele ser un caso que faltaba. El escenario evita que vuelva.
+
+## 4. Identificadores
+
+| Entidad | ID | Expresión regular | Nombre de archivo |
+|---|---|---|---|
+| Intent | `I0001` | `^I[0-9]{4}$` | `I0001.<slug>.intent.md` |
+| Spec | `S0001` | `^S[0-9]{4}$` | `S0001.<slug>.spec.md` |
+| Requisito EARS | `R1` to `R9` within a spec | `^R[1-9]$` | — (vive dentro de su spec) |
+| Archivo `.feature` | Qualified requirement ID | — | `S0001R1.<slug>.feature` |
+
+- **Slug:** kebab-case, en minúsculas. Expresión regular: `^[a-z0-9]+(?:-[a-z0-9]+)*$`. Ejemplo: `login-user`.
+- **Versión de una spec:** SemVer. Expresión regular: `^(0\|[1-9]\d*)\.(0\|[1-9]\d*)\.(0\|[1-9]\d*)$`. Ejemplo: `1.2.0`.
+- El ID y el slug se separan con un **punto**.
+
+## 5. Estados
+
+Intents and specs use three lifecycle states.
+
+| State | Intent | Spec |
+| --- | --- | --- |
+| `draft` | The intent is under review. | The spec is in design. |
+| `active` | Work on the intent is in progress. | The spec guides implementation. |
+| `closed` | Work on the intent has ended. | The spec is obsolete or has a replacement. |
+
+Cuando una entidad pasa a `closed`, el campo `resolution` dice por qué:
+
+| `resolution` | Significado | Se usa en |
+|---|---|---|
+| `completed` | Se resolvió y se verificó. | Intent |
+| `dropped` | Se descartó antes de terminar. | Intent, spec |
+| `superseded` | Otra versión u otro diseño la reemplazó. | Spec |
+
+## 6. Frontmatter
+
+Cada documento empieza con una cabecera YAML (frontmatter). Los nombres de los campos van en inglés.
+
+### Intent
+
+```yaml
+---
+id: I0001
+slug: login-user
+type: feat               # feat | fix | refactor | chore
+impact: medium           # low (0 specs) | medium (1) | high (2 o más)
+status: active           # draft | active | closed
+resolution:              # solo si closed: completed | dropped
+---
+```
+
+### Spec
+
+```yaml
+---
+id: S0001
+slug: login-user
+type: domain             # domain | technical-chore (🧪 ¿los mismos tipos que el intent?)
+status: active           # draft | active | closed
+resolution:              # solo si closed: superseded | dropped
+version: 1.0.0           # SemVer
+intent_ids: [I0001]      # intents que la crearon o la cambiaron
+---
+```
+
+After the frontmatter, use these three sections in this order.
+
+| Section | Content |
+| --- | --- |
+| Problem | Refine the problem from the intent. Describe the technical need in this part of the system. |
+| Solution | Use numbered level-three headings and short action lists. Name the main components and their responsibilities. Include paths when they clarify scope. Use supporting scripts for deterministic tasks. |
+| Verification | List up to nine criteria in EARS format. Give each criterion a unique local ID from `R1` to `R9`. |
+
+Use the local ID inside the spec. For references outside the spec, join the spec ID and the local ID. For example, `R1` in `S0001` becomes `S0001R1`.
+
+### Requisito EARS
+
+Write each criterion as a checkbox in Verification. Include its local ID, slug, and EARS statement. Select the checkbox when verification confirms the behavior. Clear it if the criterion changes. Record the intents that create or change the spec in its `intent_ids` field. Each criterion belongs to one spec.
+
+- [ ] `R1` · `valid-login` — When a user submits valid credentials, the system shall issue an access token.
+
+### Archivo `.feature`
+
+Gherkin no tiene frontmatter. En su lugar, las **etiquetas** enlazan el archivo con su spec y su requisito:
+
+```gherkin
+@S0001 @S0001R1
+Feature: S0001R1 - Inicio de sesión con credenciales válidas
+  WHEN el usuario envía credenciales válidas, THE sistema SHALL iniciar sesión y devolver un token de acceso.
+
+  @happy-path
+  Scenario: Acceso con email y contraseña correctos
+    Given que existe un usuario activo con email "usuario@dominio.com"
+    When envía su contraseña correcta
+    Then el sistema responde con estado 200 y un token JWT válido
+```
+
+## Abierto
+
+- [ ] 🧪 Spec → `.feature` 0..N: ¿qué pasa si una spec agrupa `.feature` que no salen de un requisito EARS?
+- [ ] 🧪 ¿La spec usa los mismos tipos que el intent, o sus propios tipos (`domain`, `technical-chore`)?
+- [ ] Desglose y plantilla de cada documento (carpetas, generación de las pruebas).

@@ -29,6 +29,10 @@ graph LR
     X --> H
 ```
 
+## Minimum Viable Product
+
+A user supplies one project source. AIDDbrain ingests it, creates or updates a wiki page, and updates the index. An agent answers a question from that page and cites the source. The user can open the citation and verify the answer in the original document.
+
 ## Knowledge Operations
 
 Users and agents can request wiki updates. They can also scan project sources for new documents and changes.

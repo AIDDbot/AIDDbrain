@@ -9,11 +9,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se adoptó la sintaxis Mermaid de ABdesignSystem en los siete diagramas.
+Se revisó S0001 contra el brief, el glosario y el blueprint, y se activaron el intent y la spec para su implementación.
 
 To be done
 ----------
-No hay tareas pendientes.
+Implementar S0001 después del café y verificar los criterios R1 a R4 en un proyecto de prueba.
 
 Blocker
 -------

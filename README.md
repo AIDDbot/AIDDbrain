@@ -41,7 +41,9 @@ graph LR
 | Document | Purpose |
 | --- | --- |
 | [Brief](docs/brief.md) | Product vision and scope. |
+| [Roadmap](ROADMAP.md) | MVP and proposed milestones. |
 | [Glossary](docs/glossary.md) | Domain terminology. |
+| [Data model](docs/data-model.md) | Relationships, cardinality, and knowledge lifecycle. |
 | [Blueprint](docs/blueprint.md) | Architecture and technology stack. |
 
 Inspired by Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
