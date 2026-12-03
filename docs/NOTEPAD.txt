@@ -9,15 +9,15 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se trasladó al SDLC alfa el procedimiento de verificación de features, con S0001 como ejemplo.
+Se implementó S0001, se cerró I0001 y se verificaron las siete pruebas de Bun, el chequeo estricto de TypeScript y la compilación. El eval de Codex CLI registrado en la spec usó una versión anterior a la reescritura de la skill y al traslado del script a scripts/.
 
 To be done
 ----------
-Implementa `docs/specs/S0001.ingest-source.spec.md` para el intent `docs/intents/I0001.ingest-source.intent.md`. Sigue `AGENTS.md` y el procedimiento de `docs/alfa/SDLC-SDD.md`. Trabaja en `feat/s0001-i0001`, verifica R1–R4 y registra los resultados.
+Haz una prueba de dogfooding de S0001 en la rama feat/s0001-i0001 antes del merge. Lee AGENTS.md y la spec. Haz que Codex descubra la skill actual mediante un enlace local desde .agents/skills/ingest-source a skills/ingest-source y ejecútalo desde la raíz de AIDDbrain. Usa este prompt: «Usa $ingest-source para registrar la decisión del Blueprint sobre dónde se conservan los documentos originales». La fuente es docs/blueprint.md. Comprueba y registra los resultados de S0001R1–S0001R4: la página recoge la decisión sin añadir detalles, la cita abre el Blueprint, el índice lleva a la página y el registro de la fuente queda Active. Compara el hash del Blueprint antes y después. Conserva la wiki generada y el enlace como datos locales. Actualiza estas notas con el resultado y deja el merge para una instrucción posterior.
 
 Blocker
 -------
-No hay bloqueos pendientes para iniciar S0001.
+No hay bloqueos pendientes.
 
 Question
 --------
