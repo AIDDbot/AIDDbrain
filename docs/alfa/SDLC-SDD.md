@@ -212,6 +212,14 @@ Give the implementer the intent, the affected specs, and access to this procedur
 5. Add a short entry under `Unreleased` in the project changelog for changes that affect users. Use the existing changelog, or create `CHANGELOG.md` at the repository root for the first entry. Describe the effect on users. Keep verification evidence in the spec. At release, move the entries to a section for the product version. Use the spec version for the spec revision.
 6. Review the integration diff and report the evidence and any remaining work. Include the implementation, verification evidence, final spec status, and applicable changelog entry in the same integration change. Follow the repository's rules for authorization, commits, pushes, and merges. After an authorized merge, verify that the expected changes are present on the integration branch and update the session notes.
 
+## 10. Release a product version
+
+1. Select the product version with SemVer. Use the project manifest as the source for this version if it has a version field. Check the version in the release files and lockfiles where applicable. Keep spec revisions on their own version cycle.
+2. Check that the release scope is integrated and that the version tag is available. Move the entries for this release from `Unreleased` to a dated version section in the changelog. Keep an `Unreleased` section for later changes. Use the version section to write the release notes.
+3. Run applicable tests, type checks, builds, and installation or end-to-end checks for the release candidate. Confirm that the release includes the expected files. Stop if a required check fails.
+4. With authorization to publish, commit the release changes on the integration branch. Create an annotated tag `v<version>` on that commit. Push the release commit and its tag to the approved remote.
+5. Publish the release from that tag on the project's hosting service. Publish separate packages or binaries only when they are part of the release scope. Verify the remote tag, its commit, and the published release. Record the result in the session notes. If publication fails after the tag is pushed, resume publication with the same tag.
+
 ## Abierto
 
 - [ ] 🧪 Spec → `.feature` 0..N: ¿qué pasa si una spec agrupa `.feature` que no salen de un requisito EARS?

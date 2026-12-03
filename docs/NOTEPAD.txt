@@ -9,11 +9,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se cerró S0001 0.2.0 como completed en feat/s0001-i0001. La spec recoge la evidencia con Codex para S0001R1–S0001R4 y CHANGELOG.md registra la ingesta bajo Unreleased.
+Se preparó la primera release de AIDDbrain a partir de la versión 0.1.0 de package.json. El changelog registra la ingesta bajo 0.1.0 y el SDLC alfa documenta el procedimiento de publicación.
 
 To be done
 ----------
-Conserva la wiki y el enlace como datos locales.
+Conserva el enlace de Codex como dato local.
 
 Blocker
 -------
