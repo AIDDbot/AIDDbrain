@@ -17,8 +17,12 @@ Follow the blueprint and use glossary terms. Keep the documents complementary.
 ## Development
 
 - Work in small, complete, verifiable increments.
+- Keep cyclomatic complexity at 8 or less per function.
+- Assign each `if` condition to a named boolean before the check.
+- Use domain types for related values.
+- Use at most three parameters per function.
 - Resolve implementation details independently. Keep changes focused.
-- Consult the user before significant scope or architecture changes. Consult the user before contract or data format changes.
+- Consult the user before significant scope or architecture changes and before any contract or data format changes.
 - Record significant decisions in the relevant document or an ADR.
 
 ## Quality and Safety
