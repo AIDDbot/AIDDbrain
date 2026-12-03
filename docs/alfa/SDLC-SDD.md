@@ -190,9 +190,16 @@ Give the implementer the intent, the affected specs, and access to this procedur
 
 ### Example for S0001
 
+- Use S0001 to test the one-file-per-criterion rule. Write four `.feature` files for R1–R4 in `feat/s0001-i0001` before writing the implementation. Use the existing file name convention and put one or more scenarios for the same criterion in each file.
 - Use Bun tests for the deterministic ingestion operations. Cover a new page, an existing page, repeated ingestion of the same source, a path with spaces, rejected paths, and an index write failure that preserves the source status.
-- Copy `skills/ingest-source/` to `.agents/skills/ingest-source/` in a separate test project. Launch Codex CLI from that project's root. Ask `$ingest-source` to ingest `docs/decisions/Billing policy.md`.
+- Use one end-to-end eval to collect evidence for all four criteria. Copy `skills/ingest-source/` to `.agents/skills/ingest-source/` in a separate test project. Launch Codex CLI from that project's root. Ask `$ingest-source` to ingest `docs/decisions/Billing policy.md`.
 - Follow the index link to the page and the citation to the source. Verify the decision, the `Active` source status, and that the original file is unchanged. Record the results for `S0001R1` through `S0001R4`. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+
+### Review the S0001 pilot
+
+- Record how easy it is to find the `.feature` file from a requirement ID and to find the requirement from the file. Record where scenarios repeat setup, actions, or results.
+- Keep one file per criterion if the repetition is mainly in the setup and each file makes sense on its own. If readers must open several files to understand one action and its related results, consider defining named groups of criteria in the spec. Use each group's slug in its `.feature` file name and link the scenarios to the criteria they verify.
+- Keep the limit of nine criteria per spec. Use the number of criteria that the behavior needs.
 
 ## Abierto
 
