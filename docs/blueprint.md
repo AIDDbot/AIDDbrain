@@ -95,8 +95,8 @@ Other skills can generate standalone HTML explainers at any time. The Explorer i
 
 ## Open Decisions
 
-- Directory layout, metadata schema, identifiers, and citation syntax.
-- Skill names, distribution method, and harness installation paths.
+- Directory layout, metadata schema, identifiers, and citation syntax beyond the [initial source ingestion contract](specs/S0001.ingest-source.spec.md).
+- Distribution method and skill installation beyond the [Codex CLI eval for S0001](alfa/SDLC-SDD.md#example-for-s0001).
 - Explorer refresh strategy, Bun compatibility, and explainer isolation.
 
 ## References

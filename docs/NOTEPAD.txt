@@ -9,15 +9,15 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se revisó S0001 contra el brief, el glosario y el blueprint, y se activaron el intent y la spec para su implementación.
+Se trasladó al SDLC alfa el procedimiento de verificación de features, con S0001 como ejemplo.
 
 To be done
 ----------
-Implementar S0001 después del café y verificar los criterios R1 a R4 en un proyecto de prueba.
+Implementa `docs/specs/S0001.ingest-source.spec.md` para el intent `docs/intents/I0001.ingest-source.intent.md`. Sigue `AGENTS.md` y el procedimiento de `docs/alfa/SDLC-SDD.md`. Trabaja en `feat/s0001-i0001`, verifica R1–R4 y registra los resultados.
 
 Blocker
 -------
-No hay bloqueos.
+No hay bloqueos pendientes para iniciar S0001.
 
 Question
 --------

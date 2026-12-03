@@ -171,8 +171,31 @@ Feature: S0001R1 - Inicio de sesión con credenciales válidas
     Then el sistema responde con estado 200 y un token JWT válido
 ```
 
+## 7. Implementation branches
+
+- Use one dedicated Git branch for each pair of spec and intent. If an intent changes several specs, use a separate branch for each spec.
+- Name the branch `<intent-type>/<spec-id>-<intent-id>`. Use the `type` from the intent frontmatter. Convert the spec and intent IDs to lowercase for the branch name. The branch name must match `^(feat|fix|refactor|chore)/s[0-9]{4}-i[0-9]{4}$`.
+- For the first implementation of S0001 under I0001, use `feat/s0001-i0001`. If a later `fix` intent I0042 changes S0001 and S0002, use `fix/s0001-i0042` and `fix/s0002-i0042`.
+- Use the current checkout and preserve unrelated changes. Continue on the branch for the same pair. For a new pair, create the branch from the repository's integration branch. Use `main` as the base unless the repository specifies a different integration branch.
+- Follow the repository's rules for commits, pushes, and integration.
+
+## 8. Feature verification
+
+Give the implementer the intent, the affected specs, and access to this procedure. The specs define the acceptance criteria. This procedure defines how to verify them.
+
+1. For a `feat` intent with `medium` or `high` impact, write or update one `.feature` file per affected criterion in `docs/specs/features/`. Use the qualified requirement ID and slug in the file name, such as `S0001R1.record-decision.feature`. Use the tags from section 6.
+2. Derive executable tests directly from the Gherkin scenarios. Use the repository's test runner. Cover successful behavior, relevant boundary cases, and failures. Check preserved data when an operation can fail after a partial update.
+3. If the feature includes an agent skill, run an end-to-end eval in the target harness. Install the skill in a separate test project, invoke it through the harness, and check the result against the acceptance criteria.
+4. Record the verification results by qualified requirement ID. Select a criterion's checkbox after its checks pass. Record any check that could not run and leave its checkbox clear.
+
+### Example for S0001
+
+- Use Bun tests for the deterministic ingestion operations. Cover a new page, an existing page, repeated ingestion of the same source, a path with spaces, rejected paths, and an index write failure that preserves the source status.
+- Copy `skills/ingest-source/` to `.agents/skills/ingest-source/` in a separate test project. Launch Codex CLI from that project's root. Ask `$ingest-source` to ingest `docs/decisions/Billing policy.md`.
+- Follow the index link to the page and the citation to the source. Verify the decision, the `Active` source status, and that the original file is unchanged. Record the results for `S0001R1` through `S0001R4`. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+
 ## Abierto
 
 - [ ] 🧪 Spec → `.feature` 0..N: ¿qué pasa si una spec agrupa `.feature` que no salen de un requisito EARS?
 - [ ] 🧪 ¿La spec usa los mismos tipos que el intent, o sus propios tipos (`domain`, `technical-chore`)?
-- [ ] Desglose y plantilla de cada documento (carpetas, generación de las pruebas).
+- [ ] Desglose y plantilla de cada documento. Automatizar la verificación mediante una skill.
