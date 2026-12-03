@@ -9,7 +9,7 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se revisaron AGENTS.md y README.md para alinearlos con los documentos del proyecto.
+Se incorporó ABdesignSystem como guía de estilo del proyecto.
 
 To be done
 ----------
