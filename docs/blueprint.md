@@ -9,7 +9,7 @@ AIDDbrain is local-first, file-based, and skills-driven.
 **AI when necessary, code when possible.**
 
 ```mermaid
-flowchart TD
+graph TD
     U[User] --> H[User's AI Harness]
     H --> S[AIDDbrain Skills]
     S <-->|Read / Write| K[File-based Knowledge Base]
@@ -27,7 +27,7 @@ Follow the open Agent Skills standard.
 Share skill instructions across harnesses. Keep harness-specific installation settings separate.
 
 ```mermaid
-flowchart TD
+graph TD
     H[User's AI Harness] --> S
     subgraph A[AIDDbrain Skills]
         S[Instructions] <-->|Execute / Result| B[JS Scripts]

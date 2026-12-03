@@ -17,7 +17,7 @@ AI agents need reliable context. Humans need clear explanations of the product a
 AIDDbrain maintains a Markdown wiki from project documents (sources). It follows the [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) approach by Andrej Karpathy and adds explainers for humans.
 
 ```mermaid
-flowchart LR
+graph LR
     S[Project Sources] --> A[Ingestion and Scan]
     A --> W[Living Wiki]
     W <--> G[AI Agents]
@@ -34,7 +34,7 @@ flowchart LR
 Users and agents can request wiki updates. They can also scan project sources for new documents and changes.
 
 ```mermaid
-flowchart LR
+graph LR
     U[User or Agent] --> I[Ingestion]
     U --> C[Scan]
     S[Project Sources] --> C
@@ -47,7 +47,7 @@ flowchart LR
 The wiki contains current project knowledge. Agents use it to answer queries with citations. A review checks for conflicts, obsolete knowledge, missing information, and broken references.
 
 ```mermaid
-flowchart LR
+graph LR
     W[Wiki] --> I[Index]
     W --> P[Pages]
     I -.->|links to| P
@@ -62,7 +62,7 @@ Humans and agents can use the wiki directly with standard editors, IDEs, or tool
 Humans request explainers to understand concepts, flows, or topics. Explainers can include diagrams, interactive examples, and simulations.
 
 ```mermaid
-flowchart LR
+graph LR
     U[Human Request] --> G[Generate Explainer]
     W[Living Wiki] --> G
     G --> E[Explainer]

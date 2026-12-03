@@ -13,7 +13,7 @@ AIDDbrain maintains a Markdown wiki from project documents. AI agents use it to 
 ## How it works
 
 ```mermaid
-flowchart LR
+graph LR
     S[Project Sources] --> A[AIDDbrain Skills]
     A <--> W[Living Wiki]
     W --> G[AI Agents]

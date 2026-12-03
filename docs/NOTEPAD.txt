@@ -9,7 +9,7 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se incorporó ABdesignSystem como guía de estilo del proyecto.
+Se adoptó la sintaxis Mermaid de ABdesignSystem en los siete diagramas.
 
 To be done
 ----------
