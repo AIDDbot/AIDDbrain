@@ -1,0 +1,24 @@
+===========
+NOTEPAD
+===========
+
+Lee este fichero al iniciar la sesión.
+Actualízalo después de cada trabajo importante, cuando el usuario lo pida y al cerrar la sesión.
+Escribe un solo punto por sección.
+Conserva los mensajes del usuario hasta que se resuelvan.
+
+Last done
+---------
+Se revisaron AGENTS.md y README.md para alinearlos con los documentos del proyecto.
+
+To be done
+----------
+No hay tareas pendientes.
+
+Blocker
+-------
+No hay bloqueos.
+
+Question
+--------
+No hay preguntas pendientes.

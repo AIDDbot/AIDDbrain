@@ -4,7 +4,7 @@
 
 [AIDDbrain repository on GitHub](https://github.com/AIDDbot/AIDDbrain)
 
-AIDDbrain turns project documents into an evolving wiki with traceable sources. It gives AI agents reliable context and helps humans understand the business, technology, and processes of a project.
+AIDDbrain maintains a Markdown wiki from project documents. AI agents use it to answer questions with citations. Humans use the wiki and request explainers to understand the project.
 
 > [!TIP]
 > **Knowledge for agents. Understanding for humans.**
@@ -14,18 +14,20 @@ AIDDbrain turns project documents into an evolving wiki with traceable sources. 
 
 ```mermaid
 flowchart LR
-    S[Project Documents] --> A[AIDDbrain Skills]
+    S[Project Sources] --> A[AIDDbrain Skills]
     A <--> W[Living Wiki]
     W --> G[AI Agents]
     W --> E[Knowledge Explorer]
+    W --> M[Markdown Tools]
     W --> X[Explainers]
     X --> E
     E --> H[Humans]
+    M --> H
 ```
 
 ## Design principles
 
-- **Local-first:** use your own AI harness, agents, and models.
+- **Local-first:** keep project data local and use your own AI harness.
 - **File-based:** store knowledge in open formats compatible with Git and Obsidian.
 - **Skills-driven:** extend your AI tools without a new AI platform.
 - **Methodology-agnostic:** work with your existing development process.

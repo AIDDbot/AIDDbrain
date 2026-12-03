@@ -18,14 +18,14 @@ AIDDbrain maintains a Markdown wiki from project documents (sources). It follows
 
 ```mermaid
 flowchart LR
-    S\\\[Project Sources] --> A\\\[Ingestion and Scan]
-    A --> W\\\[Living Wiki]
-    W <--> G\\\[AI Agents]
-    W <--> M\\\[Markdown Tools]
-    W --> X\\\[Explorer]
-    W --> E\\\[Explainers]
+    S[Project Sources] --> A[Ingestion and Scan]
+    A --> W[Living Wiki]
+    W <--> G[AI Agents]
+    W <--> M[Markdown Tools]
+    W --> X[Explorer]
+    W --> E[Explainers]
     E --> X
-    M --> H\\\[Humans]
+    M --> H[Humans]
     X --> H
 ```
 
@@ -35,11 +35,11 @@ Users and agents can request wiki updates. They can also scan project sources fo
 
 ```mermaid
 flowchart LR
-    U\\\[User or Agent] --> I\\\[Ingestion]
-    U --> C\\\[Scan]
-    S\\\[Project Sources] --> C
+    U[User or Agent] --> I[Ingestion]
+    U --> C[Scan]
+    S[Project Sources] --> C
     C --> I
-    I --> W\\\[Update Wiki]
+    I --> W[Update Wiki]
 ```
 
 ## Living Wiki
@@ -48,11 +48,11 @@ The wiki contains current project knowledge. Agents use it to answer queries wit
 
 ```mermaid
 flowchart LR
-    W\\\[Wiki] --> I\\\[Index]
-    W --> P\\\[Pages]
+    W[Wiki] --> I[Index]
+    W --> P[Pages]
     I -.->|links to| P
-    P --> C\\\[Citations]
-    C --> S\\\[Sources]
+    P --> C[Citations]
+    C --> S[Sources]
 ```
 
 Humans and agents can use the wiki directly with standard editors, IDEs, or tools such as Obsidian. The Explorer is an additional interface, not a requirement.
@@ -63,10 +63,10 @@ Humans request explainers to understand concepts, flows, or topics. Explainers c
 
 ```mermaid
 flowchart LR
-    U\\\[Human Request] --> G\\\[Generate Explainer]
-    W\\\[Living Wiki] --> G
-    G --> E\\\[Explainer]
-    E --> X\\\[Explorer]
+    U[Human Request] --> G[Generate Explainer]
+    W[Living Wiki] --> G
+    G --> E[Explainer]
+    E --> X[Explorer]
 ```
 
 Explainers support learning, onboarding, and communication. They have no predefined list or sequence.

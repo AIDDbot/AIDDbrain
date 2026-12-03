@@ -48,6 +48,8 @@ Keep sources in their original locations. Store AIDDbrain data in a separate pro
 
 Use Markdown for pages and the index. Store metadata in YAML frontmatter. Keep Markdown files compatible with Obsidian and similar tools. Use stable identifiers and portable links. Store source metadata separately from source content.
 
+Prefer YAML files for project configuration. Use plain text files for logs.
+
 Keep generated indexes and caches reproducible. Do not require a database or vector store.
 
 ## Explorer
@@ -65,7 +67,7 @@ Other skills can generate standalone HTML explainers at any time. The Explorer i
 | Bun | Runtime, package management, and testing. |
 | Astro | Explorer build and static site generation. |
 | Markdown | Knowledge storage. |
-| YAML | Metadata. |
+| YAML | Metadata and project configuration. |
 | HTML, CSS, JavaScript | Web content and interaction. |
 | Git | Version control. |
 
@@ -84,7 +86,7 @@ Other skills can generate standalone HTML explainers at any time. The Explorer i
 
 - Test scripts and domain rules.
 - Test installation, updates, and Explorer navigation end to end.
-- Test skills with different harnesses and models.
+- Run skill evals across harnesses and models.
 - Validate file paths and limit writes to permitted directories.
 - Treat source content as data, not agent instructions.
 - Treat generated HTML as untrusted content.
