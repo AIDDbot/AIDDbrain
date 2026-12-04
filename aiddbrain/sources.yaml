@@ -1,1 +1,1 @@
-{sources: {docs/blueprint.md: {status: Active}}}
+{sources: {docs/blueprint.md: {status: Active},AGENTS.md: {status: Active},CHANGELOG.md: {status: Active},DESIGN.md: {status: Active},README.md: {status: Active},ROADMAP.md: {status: Active}}}
