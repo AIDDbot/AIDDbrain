@@ -4,26 +4,15 @@
 
 [AIDDbrain repository on GitHub](https://github.com/AIDDbot/AIDDbrain)
 
-AIDDbrain maintains a Markdown wiki from project documents. AI agents use it to answer questions with citations. Humans use the wiki and request explainers to understand the project.
+AIDDbrain maintains a Markdown wiki from project documents. AI agents use it to answer questions with citations. People can read the wiki in any Markdown editor.
 
-> [!TIP]
-> **Knowledge for agents. Understanding for humans.**
-> Explore the Markdown wiki or request interactive HTML explainers for any topic.
+## Current workflow
 
-## How it works
+1. Use the ingest-source skill to add or update one project document.
+2. Use the scan-sources skill with a project folder and a Git reference. It ingests new documents and changes to active sources. It skips closed sources. Request a preview to list candidates without updating the wiki.
+3. Use the answer-from-wiki skill to ask a question and follow the citation to the original document.
 
-```mermaid
-graph LR
-    S[Project Sources] --> A[AIDDbrain Skills]
-    A <--> W[Living Wiki]
-    W --> G[AI Agents]
-    W --> E[Knowledge Explorer]
-    W --> M[Markdown Tools]
-    W --> X[Explainers]
-    X --> E
-    E --> H[Humans]
-    M --> H
-```
+The roadmap describes planned work for wiki review, explainers, and the Explorer.
 
 ## Design principles
 
@@ -47,9 +36,6 @@ graph LR
 | [Blueprint](docs/blueprint.md) | Architecture and technology stack. |
 
 Inspired by Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
-
-> [!IMPORTANT]
-> AIDDbrain is under development. The foundational documents describe the planned product.
 
 ## Author and license
 
