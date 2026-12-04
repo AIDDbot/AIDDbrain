@@ -11,7 +11,9 @@ type Decision = {
   text: string;
 };
 
-type SourcedDecision = Decision & { source: string };
+type PageRevision = { previousBody: string; body: string };
+type Ingestion = Decision & { revision?: PageRevision };
+type SourcedDecision = Ingestion & { source: string };
 
 type WikiPaths = {
   pages: string;
@@ -174,10 +176,31 @@ function updatePage({ page, bodyStart }: { page: string; bodyStart: number }, en
   return current + separator + entry + newline;
 }
 
+function citedSources(body: string, page: string) {
+  return new Set([...body.matchAll(citation)].map(([, target]) =>
+    resolveSource(relative(process.cwd(), resolve(dirname(page), decodeURIComponent(target)))).source
+  ));
+}
+
+function revisePage(page: string, current: string, input: { revision: PageRevision; source: string }) {
+  const { bodyStart } = pageMetadata(current);
+  const previousBody = current.slice(bodyStart);
+  const isStale = previousBody !== input.revision.previousBody;
+  if (isStale) throw new Error("The topic page has changed. Read it again before revising.");
+
+  const body = input.revision.body.trim();
+  const sources = citedSources(body, page);
+  const required = citedSources(previousBody, page);
+  required.add(input.source);
+  const keepsSources = [...required].every(source => sources.has(source));
+  if (!keepsSources) throw new Error("The revision must cite the selected source and preserve existing sources.");
+  return current.slice(0, bodyStart) + "\n" + body + "\n";
+}
+
 function preparePage(
   { pages, index, metadata, validate }: WikiPaths,
   entries: ReturnType<typeof readPages>,
-  { topic, title, text, source }: SourcedDecision,
+  { topic, title, text, source, revision }: SourcedDecision,
 ) {
   const matches = [...entries].filter(([, page]) => page.topic === topic);
   const [existingPage] = matches;
@@ -196,6 +219,13 @@ function preparePage(
   if (!doesCitationResolve) throw new Error("The citation does not resolve to the source.");
 
   const entry = "- " + text.trim() + " [" + label(source.split(sep).at(-1)!) + "](" + href + ")";
+  if (revision) {
+    const current = hasExistingPage ? read(page) :
+      "---\ntitle: " + JSON.stringify(title) + "\ntopic: " + topic + "\n---\n";
+    const content = revisePage(page, current, { revision, source });
+    entries.set(name, pageMetadata(content));
+    return { page, content };
+  }
   if (hasExistingPage) {
     const bodyStart = existingPage[1].bodyStart;
     return { page, content: updatePage({ page, bodyStart }, entry, source) };
@@ -260,7 +290,7 @@ function publishChanges(
   }
 }
 
-export function ingest(sourcePath: string, decision: Decision, publish = replaceFile) {
+export function ingest(sourcePath: string, decision: Ingestion, publish = replaceFile) {
   const { root, source } = resolveSource(sourcePath);
   validateSourceEncoding(source);
   const { topic, title, text } = decision;
@@ -300,7 +330,7 @@ export function ingest(sourcePath: string, decision: Decision, publish = replace
   }
 }
 
-function runCommand(args: string[]) {
+async function runCommand(args: string[]) {
   const [mode, source, topic, title, decision] = args;
   const canInspect = mode === "inspect" && args.length === 2 && Boolean(source);
   if (canInspect) return inspect(source);
@@ -308,13 +338,21 @@ function runCommand(args: string[]) {
   const canIngest = mode === "ingest" && args.length === 5 && args.slice(1).every(Boolean);
   if (canIngest) return ingest(source, { topic, title, text: decision });
 
-  throw new Error("Use inspect <source> or ingest <source> <topic> <title> <decision>.");
+  const canRevise = mode === "revise" && args.length === 4 && args.slice(1).every(Boolean);
+  if (canRevise) {
+    const { previousBody, body } = object(JSON.parse(await Bun.stdin.text()));
+    const hasValidBody = typeof previousBody === "string" && typeof body === "string" && Boolean(body.trim());
+    if (!hasValidBody) throw new Error("Provide previousBody and body as JSON strings.");
+    return ingest(source, { topic, title, text: title, revision: { previousBody, body } });
+  }
+
+  throw new Error("Use inspect <source>, ingest <source> <topic> <title> <decision>, or revise <source> <topic> <title> with JSON on stdin.");
 }
 
 const isCliEntryPoint = import.meta.main;
 if (isCliEntryPoint) {
   try {
-    console.log(JSON.stringify({ ok: true, ...runCommand(Bun.argv.slice(2)) }));
+    console.log(JSON.stringify({ ok: true, ...await runCommand(Bun.argv.slice(2)) }));
   } catch (error) {
     const isError = error instanceof Error;
     console.error(JSON.stringify({ ok: false, error: isError ? error.message : String(error) }));

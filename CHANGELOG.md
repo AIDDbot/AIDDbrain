@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Use the ingest-source skill to update a topic page with guidance and verified links from multiple sources.
+
 ## 0.3.0 - 2026-12-04
 
 ### Added
