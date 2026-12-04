@@ -9,15 +9,15 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se implementó S0002 en feat/s0002-i0002 y se registró en Unreleased. Pasaron 19 pruebas de Bun, la comprobación de tipos y los ensayos de R1, R3 y R4 en Codex CLI. El SDLC ahora pide confirmar quién puede ejecutar las comprobaciones interactivas antes de implementar.
+Se cerraron S0002 e I0002 en feat/s0002-i0002 con la excepción acordada para R2. Pasaron 19 pruebas de Bun y la comprobación de tipos. El dogfooding confirmó que la cita apunta a docs/blueprint.md.
 
 To be done
 ----------
-Usa este repositorio para el dogfooding de S0002. Desde su raíz, pregunta con answer-from-wiki dónde conserva AIDDbrain los documentos originales. Usa la decisión que ya está en la wiki y comprueba si la cita de la respuesta interactiva de Codex CLI abre docs/blueprint.md. Si abre el original, registra el resultado de R2 y cierra S0002 e I0002.
+Integra S0002 en main y prepara la versión 0.2.0. El usuario comprobará en directo la apertura de la cita de R2.
 
 Blocker
 -------
-Codex CLI 0.174.0 mostró la ruta de la cita sin emitir un hipervínculo OSC 8 en el terminal del ensayo. Comprueba qué enlace emite la interfaz al citar docs/blueprint.md y si el terminal puede activarlo. Si la apertura sigue sin verificarse, registra el resultado y deja R2 pendiente.
+No hay bloqueos pendientes. La apertura interactiva de R2 queda aplazada por acuerdo con el usuario.
 
 Question
 --------
