@@ -9,16 +9,16 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se publicó AIDDbrain v0.2.0 en GitHub. La etiqueta anotada v0.2.0 apunta a 0298e3a en main. La release contiene las notas del changelog. S0002 e I0002 se cerraron con la excepción acordada para R2.
+I0003 y S0003 se cerraron en feat/s0003-i0003. El escaneo pasó 21 pruebas, la comprobación de tipos y las evaluaciones de Codex CLI en un proyecto de prueba y en AIDDbrain.
 
 To be done
 ----------
-Redacta la propuesta de I0003 para el hito 2. El scan bajo demanda recibe una carpeta del proyecto, detecta documentos nuevos y cambios en fuentes activas, omite las fuentes cerradas y muestra el resultado antes de la ingesta. Define si el scan incluye subcarpetas y cómo detecta los cambios. Usa este repositorio para la prueba.
+Integrar el escaneo en main con autorización explícita y completar la release v0.3.0 solicitada por el usuario.
 
 Blocker
 -------
-No hay bloqueos pendientes. La apertura interactiva de R2 queda aplazada por acuerdo con el usuario.
+La revisión automática bloqueó la integración en main por falta de una instrucción explícita de merge. La CLI de GitHub no está instalada y el navegador automatizado no pudo iniciarse. La apertura interactiva de S0002R2 sigue aplazada por acuerdo con el usuario.
 
 Question
 --------
-No hay preguntas pendientes.
+¿Autoriza el usuario integrar feat/s0003-i0003 en main para continuar con v0.3.0?
