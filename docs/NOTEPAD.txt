@@ -9,11 +9,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se publicó AIDDbrain v0.3.0 en GitHub. La etiqueta anotada apunta al commit 22d9a60 de main. I0003 y S0003 se cerraron después de verificar el escaneo con 21 pruebas, la comprobación de tipos y Codex CLI en un proyecto de prueba y en AIDDbrain.
+Se registró el aprendizaje de la prueba de la wiki en docs/wiki-dogfooding.md.
 
 To be done
 ----------
-Continuar el hito 2 con la actualización de la wiki tras seleccionar una fuente activa modificada.
+Probar la actualización de la wiki con una pregunta real que requiera varias fuentes y usar el resultado para orientar el hito 2.
 
 Blocker
 -------
