@@ -10,7 +10,7 @@
 | Entidad | Qué es | Vida |
 |---|---|---|
 | **Intent** | El porqué: un problema del usuario o una necesidad técnica. | Temporal: se cierra cuando el problema está resuelto. |
-| **Spec** | El cómo: una parte del sistema, con sus límites, sus datos y sus reglas. | Permanente: vive con el código. Cada revisión tiene su propio ciclo y usa una versión SemVer. |
+| **Spec** | El cómo: una parte del sistema, con sus límites, sus datos y sus reglas. | Permanente: vive con el código. Cada revisión tiene su propio ciclo. |
 | **Requisito EARS** | La regla: un comportamiento concreto de una spec, con la sintaxis EARS. | Permanente, dentro de su spec. |
 | **Archivo `.feature`** | La prueba: los escenarios de un requisito, en Gherkin. El Gherkin **no se ejecuta**: el código de las pruebas se genera directamente a partir de él. | Permanente. |
 | **Escenario** | Un caso concreto (Given / When / Then) dentro de un `.feature`. | Permanente. |
@@ -87,7 +87,6 @@ Solo un intent `feat` con impacto `medium` o `high` crea archivos `.feature`.
 | Archivo `.feature` | Qualified requirement ID | — | `S0001R1.<slug>.feature` |
 
 - **Slug:** kebab-case, en minúsculas. Expresión regular: `^[a-z0-9]+(?:-[a-z0-9]+)*$`. Ejemplo: `login-user`.
-- **Versión de una spec:** SemVer. Expresión regular: `^(0\|[1-9]\d*)\.(0\|[1-9]\d*)\.(0\|[1-9]\d*)$`. Ejemplo: `1.2.0`.
 - El ID y el slug se separan con un **punto**.
 
 ## 5. Estados
@@ -108,7 +107,7 @@ Cuando una entidad pasa a `closed`, el campo `resolution` dice por qué:
 | `dropped` | Se descartó antes de terminar. | Intent, spec |
 | `superseded` | Otra versión u otro diseño la reemplazó. | Spec |
 
-A spec closed as `completed` remains the reference for the behavior it documents. When a later intent changes the same spec, keep its ID, add the new intent to `intent_ids`, set the status to `draft`, and remove the previous `resolution`. Apply SemVer to the new revision. Set the status to `active` when implementation or verification starts.
+A spec closed as `completed` remains the reference for the behavior it documents. When a later intent changes the same spec, keep its ID, add the new intent to `intent_ids`, copy that intent's `type`, set the status to `draft`, and remove the previous `resolution`. Set the status to `active` when implementation or verification starts.
 
 ## 6. Frontmatter
 
@@ -133,13 +132,16 @@ resolution:              # solo si closed: completed | dropped
 ---
 id: S0001
 slug: login-user
-type: domain             # domain | technical-chore (🧪 ¿los mismos tipos que el intent?)
+type: feat               # feat | fix | refactor | chore
 status: draft            # draft | active | closed
 resolution:              # solo si closed: completed | dropped | superseded
-version: 1.0.0           # SemVer
 intent_ids: [I0001]      # intents que la crearon o la cambiaron
 ---
 ```
+
+Set the spec `type` to the Conventional Commit type of the intent that opens the revision. Use the same values as for intents in section 3.
+
+Use Git history to track spec revisions. Omit the `version` field from spec frontmatter.
 
 After the frontmatter, use these three sections in this order.
 
@@ -176,7 +178,7 @@ Feature: S0001R1 - Inicio de sesión con credenciales válidas
 ## 7. Implementation branches
 
 - Use one dedicated Git branch for each pair of spec and intent. If an intent changes several specs, use a separate branch for each spec.
-- Name the branch `<intent-type>/<spec-id>-<intent-id>`. Use the `type` from the intent frontmatter. Convert the spec and intent IDs to lowercase for the branch name. The branch name must match `^(feat|fix|refactor|chore)/s[0-9]{4}-i[0-9]{4}$`.
+- Name the branch `<type>/<spec-id>-<intent-id>`. Use the `type` from the spec frontmatter. Check that it matches the `type` of the intent that opens the revision. Convert the spec and intent IDs to lowercase for the branch name. The branch name must match `^(feat|fix|refactor|chore)/s[0-9]{4}-i[0-9]{4}$`.
 - For the first implementation of S0001 under I0001, use `feat/s0001-i0001`. If a later `fix` intent I0042 changes S0001 and S0002, use `fix/s0001-i0042` and `fix/s0002-i0042`.
 - Use the current checkout and preserve unrelated changes. Continue on the branch for the same pair. For a new pair, create the branch from the repository's integration branch. Use `main` as the base unless the repository specifies a different integration branch.
 - Follow the repository's rules for commits, pushes, and integration.
@@ -205,16 +207,16 @@ Give the implementer the intent, the affected specs, and access to this procedur
 
 ## 9. Finalize a spec change
 
-1. Review the diff for the spec and intent pair. Check that the implementation, spec, requirement IDs, and applicable `.feature` files agree. Check `intent_ids` and apply SemVer to the spec version if the change requires it.
+1. Review the diff for the spec and intent pair. Check that the implementation, spec, requirement IDs, and applicable `.feature` files agree. Check `intent_ids`.
 2. Verify the final revision. Run the applicable tests, type checks, and builds. For a skill, run the end-to-end eval in the target harness. If the repository is a suitable target, also test the skill in the repository itself. Confirm that the run preserves the original sources and keep local test data out of the integration changes.
 3. Record the results in the spec's Verification section by qualified requirement ID. Identify the revision or skill version tested and the harness used when applicable. Retain earlier results as historical evidence. If a required check fails or cannot run, report it and leave the change pending.
 4. On the implementation branch, set the verified spec revision to `closed` with resolution `completed`. For a discarded or replaced spec, use the resolution from section 5. For a replacement, link to the current spec or design. Close the intent as `completed` when its full scope has been implemented and verified. For an intent that affects several specs, check all of them before closing the intent.
-5. Add a short entry under `Unreleased` in the project changelog for changes that affect users. Use the existing changelog, or create `CHANGELOG.md` at the repository root for the first entry. Describe the effect on users. Keep verification evidence in the spec. At release, move the entries to a section for the product version. Use the spec version for the spec revision.
+5. Add a short entry under `Unreleased` in the project changelog for changes that affect users. Use the existing changelog, or create `CHANGELOG.md` at the repository root for the first entry. Describe the effect on users. Keep verification evidence in the spec. At release, move the entries to a section for the product version.
 6. Review the integration diff and report the evidence and any remaining work. Include the implementation, verification evidence, final spec status, and applicable changelog entry in the same integration change. Follow the repository's rules for authorization, commits, pushes, and merges. After an authorized merge, verify that the expected changes are present on the integration branch and update the session notes.
 
 ## 10. Release a product version
 
-1. Select the product version with SemVer. Use the project manifest as the source for this version if it has a version field. Check the version in the release files and lockfiles where applicable. Keep spec revisions on their own version cycle.
+1. Select the product version with SemVer. Use the project manifest as the source for this version if it has a version field. Check the version in the release files and lockfiles where applicable.
 2. Check that the release scope is integrated and that the version tag is available. Move the entries for this release from `Unreleased` to a dated version section in the changelog. Keep an `Unreleased` section for later changes. Use the version section to write the release notes.
 3. Run applicable tests, type checks, builds, and installation or end-to-end checks for the release candidate. Confirm that the release includes the expected files. Stop if a required check fails.
 4. With authorization to publish, commit the release changes on the integration branch. Create an annotated tag `v<version>` on that commit. Push the release commit and its tag to the approved remote.
@@ -223,5 +225,4 @@ Give the implementer the intent, the affected specs, and access to this procedur
 ## Abierto
 
 - [ ] 🧪 Spec → `.feature` 0..N: ¿qué pasa si una spec agrupa `.feature` que no salen de un requisito EARS?
-- [ ] 🧪 ¿La spec usa los mismos tipos que el intent, o sus propios tipos (`domain`, `technical-chore`)?
 - [ ] Desglose y plantilla de cada documento. Automatizar la verificación mediante una skill.

@@ -9,11 +9,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se publicó AIDDbrain v0.1.0 en GitHub a partir de la versión de package.json. La etiqueta anotada apunta a f883696. Pasaron las siete pruebas de Bun, el chequeo de TypeScript y la compilación. El SDLC alfa documenta el procedimiento de publicación.
+Se activaron S0002 e I0002 en feat/s0002-i0002. El SDLC establece que Git registra las revisiones de las specs y que cada revisión copia el type de su intent para nombrar la rama.
 
 To be done
 ----------
-Conserva el enlace de Codex como dato local.
+Implementa S0002 en la rama feat/s0002-i0002, ejecuta las pruebas de Bun y verifica en Codex CLI que la cita de la respuesta abre el original.
 
 Blocker
 -------
