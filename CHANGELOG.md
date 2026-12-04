@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.5.0 - 2026-12-04
+
 ### Changed
 
 - The scan-sources skill ingests every candidate by default and reports the result for each source. Request a preview to inspect candidates without updating the wiki.
