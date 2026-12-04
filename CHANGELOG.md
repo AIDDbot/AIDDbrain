@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Use the scan-sources skill to preview new documents and changes to active sources in a project folder against a Git reference before ingestion.
+
 ## 0.2.0 - 2026-12-04
 
 ### Added
