@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.5.1 - 2026-12-04
+
+### Added
+
+- Add five verified source guides to the AIDDbrain project wiki from the v0.5.0 dogfooding run. The index covers the product, roadmap, release history, repository maintenance, and visual design.
+
 ## 0.5.0 - 2026-12-04
 
 ### Changed
