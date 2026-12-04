@@ -9,11 +9,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se implementó y verificó I0004 sobre S0001 en feat/s0001-i0004. Codex CLI generó una página con dos fuentes y repitió la ingesta sin duplicados.
+Se fusionó I0004 en main y se publicó AIDDbrain v0.4.0 en GitHub. La etiqueta anotada apunta a 0ae7212. Pasaron 21 pruebas, el chequeo de tipos y la evaluación de ingesta en Codex CLI.
 
 To be done
 ----------
-Revisar el resultado de I0004 antes de integrar su rama.
+Retomar el hito 2 con la actualización de la wiki a partir de una fuente activa modificada.
 
 Blocker
 -------
