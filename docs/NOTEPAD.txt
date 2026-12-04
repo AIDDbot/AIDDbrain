@@ -9,16 +9,16 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-I0003 y S0003 se cerraron en feat/s0003-i0003. El escaneo pasó 21 pruebas, la comprobación de tipos y las evaluaciones de Codex CLI en un proyecto de prueba y en AIDDbrain.
+Se publicó AIDDbrain v0.3.0 en GitHub. La etiqueta anotada apunta al commit 22d9a60 de main. I0003 y S0003 se cerraron después de verificar el escaneo con 21 pruebas, la comprobación de tipos y Codex CLI en un proyecto de prueba y en AIDDbrain.
 
 To be done
 ----------
-Integrar el escaneo en main con autorización explícita y completar la release v0.3.0 solicitada por el usuario.
+Continuar el hito 2 con la actualización de la wiki tras seleccionar una fuente activa modificada.
 
 Blocker
 -------
-La revisión automática bloqueó la integración en main por falta de una instrucción explícita de merge. La CLI de GitHub no está instalada y el navegador automatizado no pudo iniciarse. La apertura interactiva de S0002R2 sigue aplazada por acuerdo con el usuario.
+La apertura interactiva de S0002R2 sigue aplazada por acuerdo con el usuario.
 
 Question
 --------
-¿Autoriza el usuario integrar feat/s0003-i0003 en main para continuar con v0.3.0?
+No hay preguntas pendientes.
