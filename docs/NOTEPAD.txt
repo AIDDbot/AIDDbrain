@@ -9,11 +9,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se cerraron S0002 e I0002 en feat/s0002-i0002 con la excepción acordada para R2. Pasaron 19 pruebas de Bun y la comprobación de tipos. El dogfooding confirmó que la cita apunta a docs/blueprint.md.
+Se cerraron S0002 e I0002 con la excepción acordada para R2, se integró feat/s0002-i0002 en main y se preparó la versión 0.2.0 en package.json y el changelog.
 
 To be done
 ----------
-Integra S0002 en main y prepara la versión 0.2.0. El usuario comprobará en directo la apertura de la cita de R2.
+Publica v0.2.0 en GitHub con autorización del usuario. La comprobación de la apertura de R2 queda a cargo del usuario.
 
 Blocker
 -------
