@@ -188,9 +188,10 @@ Feature: S0001R1 - Inicio de sesión con credenciales válidas
 Give the implementer the intent, the affected specs, and access to this procedure. The specs define the acceptance criteria. This procedure defines how to verify them.
 
 1. For a `feat` intent with `medium` or `high` impact, write or update one `.feature` file per affected criterion in `docs/specs/features/`. Use the qualified requirement ID and slug in the file name, such as `S0001R1.record-decision.feature`. Use the tags from section 6.
-2. Derive executable tests directly from the Gherkin scenarios. Use the repository's test runner. Cover successful behavior, relevant boundary cases, and failures. Check preserved data when an operation can fail after a partial update.
-3. If the feature includes an agent skill, run an end-to-end eval in the target harness. Install the skill in a separate test project, invoke it through the harness, and check the result against the acceptance criteria.
-4. Record the verification results by qualified requirement ID. Select a criterion's checkbox after its checks pass. Record any check that could not run and leave its checkbox clear.
+2. Before implementation, identify each criterion that requires an interactive check. Confirm access to the target interface and name who will perform the check. For a link, activate it in the target interface and confirm which document opens. A non-interactive run can verify the response and destination path.
+3. Derive executable tests and harness evals from the Gherkin scenarios. Use the repository's test runner for deterministic behavior. Cover successful behavior, relevant boundary cases, and failures. Check preserved data when an operation can fail after a partial update.
+4. If the feature includes an agent skill, run an end-to-end eval in the target harness. Install the skill in a separate test project, invoke it through the harness, and check the result against the acceptance criteria. Use the same setup or copies of it for related scenarios. Record the prompts and the changes to the setup that reproduce the results.
+5. Record the verification results by qualified requirement ID. Select a criterion's checkbox after its checks pass. Record any check that could not run and leave its checkbox clear.
 
 ### Example for S0001
 
@@ -204,6 +205,12 @@ Give the implementer the intent, the affected specs, and access to this procedur
 - Record how easy it is to find the `.feature` file from a requirement ID and to find the requirement from the file. Record where scenarios repeat setup, actions, or results.
 - Keep one file per criterion if the repetition is mainly in the setup and each file makes sense on its own. If readers must open several files to understand one action and its related results, consider defining named groups of criteria in the spec. Use each group's slug in its `.feature` file name and link the scenarios to the criteria they verify.
 - Keep the limit of nine criteria per spec. Use the number of criteria that the behavior needs.
+
+### Review the S0002 pilot
+
+- The four `.feature` files shared one billing policy. The answer and the citation came from the same run and each result mapped to its own requirement. Keep one file per criterion. Reuse the setup and the run where the scenarios permit it.
+- Bun checked path resolution and rejected a junction that led outside the project. The Codex CLI eval checked what the agent reported from those results and from the source text. An early run included a link to a source that did not support the answer. The eval exposed the need to say when to leave a citation out.
+- The non-interactive CLI emitted the expected Markdown link. The acceptance criterion also required activation in the terminal. Add the interactive check to the verification plan before implementation so the required interface and verifier are available at closeout.
 
 ## 9. Finalize a spec change
 

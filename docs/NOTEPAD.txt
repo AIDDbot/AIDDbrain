@@ -9,15 +9,15 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se activaron S0002 e I0002 en feat/s0002-i0002. El SDLC establece que Git registra las revisiones de las specs y que cada revisión copia el type de su intent para nombrar la rama.
+Se implementó S0002 en feat/s0002-i0002 y se registró en Unreleased. Pasaron 19 pruebas de Bun, la comprobación de tipos y los ensayos de R1, R3 y R4 en Codex CLI. El SDLC ahora pide confirmar quién puede ejecutar las comprobaciones interactivas antes de implementar.
 
 To be done
 ----------
-Implementa S0002 en la rama feat/s0002-i0002, ejecuta las pruebas de Bun y verifica en Codex CLI que la cita de la respuesta abre el original.
+Usa este repositorio para el dogfooding de S0002. Desde su raíz, pregunta con answer-from-wiki dónde conserva AIDDbrain los documentos originales. Usa la decisión que ya está en la wiki y comprueba si la cita de la respuesta interactiva de Codex CLI abre docs/blueprint.md. Si abre el original, registra el resultado de R2 y cierra S0002 e I0002.
 
 Blocker
 -------
-No hay bloqueos pendientes.
+Codex CLI 0.174.0 mostró la ruta de la cita sin emitir un hipervínculo OSC 8 en el terminal del ensayo. Comprueba qué enlace emite la interfaz al citar docs/blueprint.md y si el terminal puede activarlo. Si la apertura sigue sin verificarse, registra el resultado y deja R2 pendiente.
 
 Question
 --------

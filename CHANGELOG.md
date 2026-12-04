@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Use the `answer-from-wiki` skill to ask about a project decision and get a verified link to the original document. The skill reports missing evidence, conflicts, and citations it cannot verify.
+
 ## 0.1.0 - 2026-12-03
 
 ### Added
