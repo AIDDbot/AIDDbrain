@@ -9,11 +9,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se cerraron S0002 e I0002 con la excepción acordada para R2, se integró feat/s0002-i0002 en main y se preparó la versión 0.2.0 en package.json y el changelog.
+Se publicó AIDDbrain v0.2.0 en GitHub. La etiqueta anotada v0.2.0 apunta a 0298e3a en main. La release contiene las notas del changelog. S0002 e I0002 se cerraron con la excepción acordada para R2.
 
 To be done
 ----------
-Publica v0.2.0 en GitHub con autorización del usuario. La comprobación de la apertura de R2 queda a cargo del usuario.
+Redacta la propuesta de I0003 para el hito 2. El scan bajo demanda recibe una carpeta del proyecto, detecta documentos nuevos y cambios en fuentes activas, omite las fuentes cerradas y muestra el resultado antes de la ingesta. Define si el scan incluye subcarpetas y cómo detecta los cambios. Usa este repositorio para la prueba.
 
 Blocker
 -------
