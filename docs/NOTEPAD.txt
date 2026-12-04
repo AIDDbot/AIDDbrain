@@ -9,11 +9,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 Last done
 ---------
-Se registró el aprendizaje de la prueba de la wiki en docs/wiki-dogfooding.md.
+Se implementó y verificó I0004 sobre S0001 en feat/s0001-i0004. Codex CLI generó una página con dos fuentes y repitió la ingesta sin duplicados.
 
 To be done
 ----------
-Probar la actualización de la wiki con una pregunta real que requiera varias fuentes y usar el resultado para orientar el hito 2.
+Revisar el resultado de I0004 antes de integrar su rama.
 
 Blocker
 -------
