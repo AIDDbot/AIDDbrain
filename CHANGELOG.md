@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.5.3 - 2026-12-05
+
+### Documentation
+
+- Record the project owner's acceptance of the original-source citation requirement (S0002R2) based on the existing verification evidence.
+
 ## 0.5.2 - 2026-12-05
 
 ### Documentation
