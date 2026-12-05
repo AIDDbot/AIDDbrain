@@ -1,7 +1,7 @@
 # AIDDbrain — Agent Instructions
 
 Develop and maintain AIDDbrain.
-Apply the [alpha SDLC-SDD methodology](docs/alfa/SDLC-SDD.md) to work on this repository. Projects that use AIDDbrain can follow their own development process.
+Follow the [Playbook](docs/playbook.md) for the development process.
 
 ## Context
 
@@ -36,10 +36,7 @@ Follow the blueprint and use glossary terms. Keep the documents complementary.
 
 ## Communication and Completion
 
-- Follow [Finalize a spec change](docs/alfa/SDLC-SDD.md#9-cerrar-un-cambio-de-spec). Close the verified spec revision on its branch and record user-visible changes under `Unreleased` in the changelog. Merge only when the user requests it.
-- Follow [Release a product version](docs/alfa/SDLC-SDD.md#10-publicar-una-versión-del-producto). Use `package.json` for the product version. Publish the annotated tag and release on GitHub after verification and user authorization.
 - Use Spanish for discussion and the session notes. Use English for other repository artifacts.
 - Follow ASD-STE100 for documentation and instructions.
 - Use the spec headings Problem, Solution, and Verification in that order.
-- Use [NOTEPAD.txt](docs/NOTEPAD.txt) for session handoff. Follow the instructions in the file.
 - Report changes, verification results, assumptions, and remaining issues.
