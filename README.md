@@ -2,7 +2,7 @@
 
 **Living knowledge for AI-driven software development.**
 
-[AIDDbrain repository on GitHub](https://github.com/AIDDbot/AIDDbrain)
+[AIDDbrain repository on GitHub](https://github.com/AIDDlabs/AIDDbrain)
 
 AIDDbrain maintains a Markdown wiki from project documents. AI agents use it to answer questions with citations. People can read the wiki in any Markdown editor.
 

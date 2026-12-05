@@ -8,7 +8,7 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se indexaron seis fuentes de documentación en la wiki. Se completó la instalación local de las tres skills y pasaron las 21 pruebas.
+- Se actualizó el remoto de Git y las referencias del repositorio a AIDDlabs.
 
 NEXT
 ----

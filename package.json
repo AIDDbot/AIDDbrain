@@ -18,11 +18,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AIDDbot/AIDDbrain.git"
+    "url": "git+https://github.com/AIDDlabs/AIDDbrain.git"
   },
-  "homepage": "https://github.com/AIDDbot/AIDDbrain#readme",
+  "homepage": "https://github.com/AIDDlabs/AIDDbrain#readme",
   "bugs": {
-    "url": "https://github.com/AIDDbot/AIDDbrain/issues"
+    "url": "https://github.com/AIDDlabs/AIDDbrain/issues"
   },
   "keywords": [
     "ai-driven-development",
