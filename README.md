@@ -34,6 +34,7 @@ The roadmap describes planned work for wiki review, explainers, and the Explorer
 | [Glossary](docs/glossary.md) | Domain terminology. |
 | [Data model](docs/data-model.md) | Relationships, cardinality, and knowledge lifecycle. |
 | [Blueprint](docs/blueprint.md) | Architecture and technology stack. |
+| [Playbook](docs/playbook.md) | Development process for this repository. |
 
 Inspired by Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
 

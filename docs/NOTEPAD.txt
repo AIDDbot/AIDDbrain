@@ -1,24 +1,23 @@
-===========
 NOTEPAD
-===========
+========
 
 Lee este fichero al iniciar la sesión.
 Actualízalo después de cada trabajo importante, cuando el usuario lo pida y al cerrar la sesión.
 Escribe un solo punto por sección.
 Conserva los mensajes del usuario hasta que se resuelvan.
 
-Last done
----------
-Se publicó v0.5.3 (4f6cd84) con la aceptación de S0002R2. Pasaron 21 pruebas y el chequeo de tipos.
+LAST
+----
+- Se añadió el Playbook de AIDDbrain y se enlazó desde AGENTS.md y README.md.
 
-To be done
-----------
-El Blueprint conserva una referencia histórica a la instalación de una sola skill.
+NEXT
+----
+- El Blueprint conserva una referencia histórica a la instalación de una sola skill.
 
-Blocker
--------
-No hay bloqueos pendientes.
+BLOCK
+-----
+- No hay bloqueos pendientes.
 
-Question
+QUESTION
 --------
-No hay preguntas pendientes.
+- No hay preguntas pendientes.

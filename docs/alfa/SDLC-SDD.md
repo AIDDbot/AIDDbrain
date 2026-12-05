@@ -3,7 +3,8 @@
 > **Estado: alfa.** Modelo experimental de AI-Driven Development basado en SDD (Spec-Driven Development), en su variante Spec-anchored. Independiente del proyecto, la tecnología y el harness.
 
 > El modelo de documentos del ciclo de vida: entidades, relaciones, identificadores, estados y frontmatter.
-> **Este documento manda.** Si otro documento dice otra cosa, gana este.
+> Este documento concreta el SDLC Spec-anchored dentro del [modelo documental](foundation.md) de AIDD.
+> **Este documento manda en el ámbito de este SDLC.** Si otro procedimiento de este SDLC dice otra cosa, gana este.
 > Las partes marcadas con 🧪 están en experimento. El desglose y las plantillas de cada documento llegan después.
 
 ## 1. Entidades
@@ -15,6 +16,13 @@
 | **Requisito EARS** | La regla: un comportamiento concreto de una spec, con la sintaxis EARS. Es un criterio de la sección Verificación de la spec. | Permanente, dentro de su spec. |
 | **Archivo `.feature`** | La prueba: los escenarios de un requisito, en Gherkin. El Gherkin **no se ejecuta**: el código de las pruebas se genera directamente a partir de él. | Permanente. |
 | **Escenario** | Un caso concreto (Given / When / Then) dentro de un `.feature`. | Permanente. |
+
+### Encaje en el modelo documental
+
+- Las specs vivas, sus requisitos EARS y los escenarios `.feature` son Project assets de Knowledge.
+- Los tests y las evals ejecutables son Project assets de Automation.
+- Los intents y los informes de cada ciclo son Change assets, aunque el informe viva junto a la spec.
+- La verificación es una actividad transversal. El modelo documental no exige `.feature` para todas las metodologías; este SDLC concreta cuándo se crean y actualizan.
 
 ## 2. Relaciones
 
@@ -279,8 +287,13 @@ Solo el producto tiene versión (SemVer). Las specs no tienen versión: sus cicl
 4. **Crea el tag.** Con autorización para publicar, haz commit de los cambios de la release en la rama de integración. Crea un tag anotado `v<versión>` en ese commit. Haz push del commit y del tag al remoto aprobado.
 5. **Publica** la release desde ese tag en el servicio de alojamiento del proyecto. Publica paquetes o binarios solo si son parte de la release. Comprueba el tag remoto, su commit y la release publicada. Si la publicación falla después del push del tag, reintenta con el mismo tag.
 
+## 11. Continuidad del trabajo
+
+Si el proyecto usa `NOTEPAD.txt`, consúltalo al comenzar la sesión y actualízalo al terminar con LAST, NEXT, BLOCK y QUESTION, según el [modelo documental](foundation.md). No sustituye a los intents, las specs, los informes ni el changelog.
+
 ## Abierto
 
 - [ ] 🧪 Spec → `.feature` 0..N: ¿qué pasa si una spec agrupa `.feature` que no salen de un requisito EARS?
 - [ ] 🧪 Validar la granularidad de los archivos `.feature` y valorar la agrupación de requisitos (sección 8).
+- [ ] 🧪 ¿Dónde se guarda la evidencia de una evaluación en el harness (prompts, preparación y resultados)? Las secciones 6 y 8 piden conservarla, pero no dicen dónde.
 - [ ] Plantilla de cada documento. Automatizar la verificación con una skill.
