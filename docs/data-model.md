@@ -89,4 +89,4 @@ A specification contains requirement `R-12`. A wiki page describes `R-12` and ci
 - How does AIDDbrain identify a page when its title or path changes?
 - Does an explainer need explicit links to the wiki pages it uses?
 
-The [source ingestion spec](specs/S0001.ingest-source.spec.md) defines the initial file names, metadata fields, and link syntax for ingestion. Resolve the open questions before adding page moves or explicit explainer links.
+The [source ingestion spec](specs/S0001.ingest-source/S0001.ingest-source.spec.md) defines the initial file names, metadata fields, and link syntax for ingestion. Resolve the open questions before adding page moves or explicit explainer links.

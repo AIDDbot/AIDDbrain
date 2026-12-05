@@ -1,17 +1,18 @@
-# SDLC guiado por specs (Spec-Driven Development)
+# Metodología AIDD · SDLC guiado por specs
+
+> **Estado: alfa.** Modelo experimental de AI-Driven Development basado en SDD (Spec-Driven Development), en su variante Spec-anchored. Independiente del proyecto, la tecnología y el harness.
 
 > El modelo de documentos del ciclo de vida: entidades, relaciones, identificadores, estados y frontmatter.
 > **Este documento manda.** Si otro documento dice otra cosa, gana este.
 > Las partes marcadas con 🧪 están en experimento. El desglose y las plantillas de cada documento llegan después.
-> Todos los documentos: [README.md](../../README.md)
 
 ## 1. Entidades
 
 | Entidad | Qué es | Vida |
 |---|---|---|
 | **Intent** | El porqué: un problema del usuario o una necesidad técnica. | Temporal: se cierra cuando el problema está resuelto. |
-| **Spec** | El cómo: una parte del sistema, con sus límites, sus datos y sus reglas. | Permanente: vive con el código. Cada revisión tiene su propio ciclo. |
-| **Requisito EARS** | La regla: un comportamiento concreto de una spec, con la sintaxis EARS. | Permanente, dentro de su spec. |
+| **Spec** | El cómo: una parte del sistema, con sus límites, sus datos y sus reglas. | Permanente: vive con el código. Cada intent que la crea o la reabre abre un ciclo de estados. No tiene número de versión: el ciclo se identifica por su intent. |
+| **Requisito EARS** | La regla: un comportamiento concreto de una spec, con la sintaxis EARS. Es un criterio de la sección Verificación de la spec. | Permanente, dentro de su spec. |
 | **Archivo `.feature`** | La prueba: los escenarios de un requisito, en Gherkin. El Gherkin **no se ejecuta**: el código de las pruebas se genera directamente a partir de él. | Permanente. |
 | **Escenario** | Un caso concreto (Given / When / Then) dentro de un `.feature`. | Permanente. |
 
@@ -29,7 +30,7 @@ graph LR
 | Relación | Cardinalidad | Nota |
 |---|---|---|
 | Intent → Spec | 0..N en los dos sentidos | **Es el núcleo del modelo.** El impacto decide cuántas specs (sección 3). Un intent puede cambiar varias specs. Una spec cambia con muchos intents a lo largo del tiempo. |
-| Spec → Requisito EARS | 0..9 | Una spec técnica no tiene requisitos. |
+| Spec → Requisito EARS | 0..9 | Una spec técnica no tiene requisitos. El máximo de 9 obliga a hacer specs pequeñas. |
 | Requisito EARS → `.feature` | 0..1 | Cada requisito tiene, como máximo, un `.feature`. |
 | Spec → `.feature` | 0..N | 🧪 En experimento. Solo un intent `feat` con impacto `medium` o `high` crea `.feature` (sección 3). |
 | `.feature` → Escenario | 1..N | Un `.feature` tiene al menos un escenario. |
@@ -83,21 +84,24 @@ Solo un intent `feat` con impacto `medium` o `high` crea archivos `.feature`.
 |---|---|---|---|
 | Intent | `I0001` | `^I[0-9]{4}$` | `I0001.<slug>.intent.md` |
 | Spec | `S0001` | `^S[0-9]{4}$` | `S0001.<slug>.spec.md` |
-| Requisito EARS | `R1` to `R9` within a spec | `^R[1-9]$` | — (vive dentro de su spec) |
-| Archivo `.feature` | Qualified requirement ID | — | `S0001R1.<slug>.feature` |
+| Requisito EARS | `R1` a `R9`, local a su spec | `^R[1-9]$` | — (vive dentro de su spec) |
+| Requisito EARS (ID completo) | `S0001R1`: ID de la spec + ID local | `^S[0-9]{4}R[1-9]$` | — |
+| Archivo `.feature` | El ID completo de su requisito | — | `S0001R1.<slug>.feature` |
+| Informe de la spec (opcional) | El ID de su spec | — | `S0001.report.md` |
 
 - **Slug:** kebab-case, en minúsculas. Expresión regular: `^[a-z0-9]+(?:-[a-z0-9]+)*$`. Ejemplo: `login-user`.
 - El ID y el slug se separan con un **punto**.
+- **Las specs no tienen número de versión.** Cada ciclo de una spec se identifica por el intent que lo abre (sección 5). El orden de los ciclos es el orden de `intent_ids`. El historial de Git conserva las revisiones. No uses un campo `version` en el frontmatter de la spec.
 
 ## 5. Estados
 
-Intents and specs use three lifecycle states.
+Los intents y las specs tienen **los mismos 3 estados**. Los requisitos EARS no tienen estado: su checkbox dice si están verificados (sección 6).
 
-| State | Intent | Spec |
-| --- | --- | --- |
-| `draft` | The intent is under review. | An intent creates the spec or opens a revision of it. |
-| `active` | Work on the intent is in progress. | Implementation and verification of the revision are in progress. |
-| `closed` | Work on the intent has ended. | Work on the revision has ended. The resolution identifies the outcome. |
+| Estado | Intent | Spec |
+|---|---|---|
+| `draft` | El intent se revisa. | Un intent crea la spec o la reabre: empieza un ciclo nuevo. |
+| `active` | El trabajo del intent está en marcha. | El cambio del ciclo se implementa y se verifica. |
+| `closed` | El trabajo del intent terminó. | El ciclo terminó. El campo `resolution` dice el resultado. |
 
 Cuando una entidad pasa a `closed`, el campo `resolution` dice por qué:
 
@@ -105,9 +109,19 @@ Cuando una entidad pasa a `closed`, el campo `resolution` dice por qué:
 |---|---|---|
 | `completed` | Se implementó y se verificó. | Intent, spec |
 | `dropped` | Se descartó antes de terminar. | Intent, spec |
-| `superseded` | Otra versión u otro diseño la reemplazó. | Spec |
+| `superseded` | Otra spec u otro diseño la reemplazó. | Spec |
 
-A spec closed as `completed` remains the reference for the behavior it documents. When a later intent changes the same spec, keep its ID, add the new intent to `intent_ids`, copy that intent's `type`, set the status to `draft`, and remove the previous `resolution`. Set the status to `active` when implementation or verification starts.
+**`closed` se refiere al ciclo, no a la spec.** Una spec `closed` con `completed` sigue siendo la referencia del comportamiento que describe. Es su estado normal.
+
+Cuando un intent nuevo cambia la misma spec, empieza un ciclo nuevo:
+
+1. Mantén su ID.
+2. Añade el intent nuevo al final de `intent_ids`. El último intent de la lista es el del ciclo actual.
+3. Copia el `type` del nuevo intent en la spec.
+4. Pon el estado en `draft` y borra la `resolution` anterior.
+5. Pon el estado en `active` cuando empiecen la implementación o la verificación.
+
+Un ciclo es un par spec–intent. Por eso tiene su propia rama (sección 7) y, si hay algo que contar, su propia sección en el informe de la spec (sección 6).
 
 ## 6. Frontmatter
 
@@ -132,32 +146,79 @@ resolution:              # solo si closed: completed | dropped
 ---
 id: S0001
 slug: login-user
-type: feat               # feat | fix | refactor | chore
+type: feat               # feat | fix | refactor | chore; el del intent actual
 status: draft            # draft | active | closed
 resolution:              # solo si closed: completed | dropped | superseded
-intent_ids: [I0001]      # intents que la crearon o la cambiaron
+intent_ids: [I0001]      # intents que la crearon o la cambiaron, en orden; el último es el del ciclo actual
 ---
 ```
 
-Set the spec `type` to the Conventional Commit type of the intent that opens the revision. Use the same values as for intents in section 3.
+El `type` de la spec coincide con el del intent que abre el ciclo.
 
-Use Git history to track spec revisions. Omit the `version` field from spec frontmatter.
+Después del frontmatter, la spec tiene **tres secciones**, en este orden.
 
-After the frontmatter, use these three sections in this order.
+| Sección | Contenido |
+|---|---|
+| `## Problema` | Concreta el problema del intent en esta parte del sistema. Describe la necesidad técnica. |
+| `## Solución` | Títulos de nivel 3 numerados y listas cortas de acciones. Nombra los componentes principales y sus responsabilidades. Incluye rutas si aclaran el alcance. Usa scripts de apoyo para las tareas deterministas. |
+| `## Verificación` | Hasta 9 criterios en formato EARS. Cada criterio tiene un ID local único, de `R1` a `R9`. |
 
-| Section | Content |
-| --- | --- |
-| Problem | Refine the problem from the intent. Describe the technical need in this part of the system. |
-| Solution | Use numbered level-three headings and short action lists. Name the main components and their responsibilities. Include paths when they clarify scope. Use supporting scripts for deterministic tasks. |
-| Verification | List up to nine criteria in EARS format. Give each criterion a unique local ID from `R1` to `R9`. |
+Dentro de la spec, usa el ID local (`R1`). Fuera de la spec, usa el ID completo: el ID de la spec y el ID local juntos. Ejemplo: `R1` de `S0001` es `S0001R1`.
 
-Use the local ID inside the spec. For references outside the spec, join the spec ID and the local ID. For example, `R1` in `S0001` becomes `S0001R1`.
+Cada spec tiene **su propia carpeta**, `docs/specs/<id>.<slug>/`, con el mismo ID y slug que su archivo. En esa carpeta viven, junto a la spec:
+
+- Sus `.feature` (sección 8).
+- Su **informe** (`S0002.report.md`), **solo si hay algo que contar** (secciones 8 y 9).
+
+```text
+docs/specs/
+└── S0002.cli-help/
+    ├── S0002.cli-help.spec.md
+    ├── S0002R1.show-help.feature
+    ├── S0002R2.show-version.feature
+    └── S0002.report.md          # opcional
+```
+
+### Informe de la spec
+
+Si todo va bien, no hace falta un informe. La evidencia ya está en otros sitios: los checkboxes de la spec, las pruebas con el ID completo en su nombre o atributos y el commit del par spec–intent. Conserva también la evidencia necesaria para reproducir las evaluaciones del harness cuando corresponda.
+
+Crea o amplía el informe cuando hay algo que contar:
+
+- Un criterio falla o no se pudo verificar (su checkbox queda sin marcar).
+- Un hallazgo de la revisión no se arregla en este ciclo.
+- El código se desvía de la spec, o la spec tiene un límite conocido.
+
+Las decisiones técnicas generales (versiones, herramientas, estructura) no van en el informe: van a la documentación de arquitectura o a un ADR.
+
+Formato: un solo archivo por spec. Una sección por ciclo, con el ID de su intent, en el orden de `intent_ids`. Dentro, solo los apartados con contenido:
+
+```markdown
+# S0003 · Informe
+
+## I0003
+
+### Verificación
+- `S0003R4`: <qué falló o no se pudo ejecutar, y por qué>.
+
+### Revisión
+- <hallazgo sin arreglar, desviación o límite conocido>.
+```
+
+Las secciones de ciclos anteriores se conservan: son el histórico de la spec. Si existe el informe, la sección Verificación de la spec lo enlaza.
 
 ### Requisito EARS
 
-Write each criterion as a checkbox in Verification. Include its local ID, slug, and EARS statement. Select the checkbox when verification confirms the behavior. Clear it if the criterion changes. Record the intents that create or change the spec in its `intent_ids` field. Each criterion belongs to one spec.
+Cada criterio es un checkbox en la sección Verificación. Lleva su ID local, su slug y su frase EARS.
 
-- [ ] `R1` · `valid-login` — When a user submits valid credentials, the system shall issue an access token.
+- Marca el checkbox cuando la verificación confirma el comportamiento.
+- Desmárcalo si el criterio cambia.
+- Cada criterio pertenece a una sola spec.
+- Los intents que crean o cambian la spec van en su campo `intent_ids`, no en el criterio.
+
+```markdown
+- [ ] `R1` · `valid-login` — WHEN el usuario envía credenciales válidas, THE sistema SHALL iniciar sesión y devolver un token de acceso.
+```
 
 ### Archivo `.feature`
 
@@ -175,61 +236,51 @@ Feature: S0001R1 - Inicio de sesión con credenciales válidas
     Then el sistema responde con estado 200 y un token JWT válido
 ```
 
-## 7. Implementation branches
+## 7. Ramas de implementación
 
-- Use one dedicated Git branch for each pair of spec and intent. If an intent changes several specs, use a separate branch for each spec.
-- Name the branch `<type>/<spec-id>-<intent-id>`. Use the `type` from the spec frontmatter. Check that it matches the `type` of the intent that opens the revision. Convert the spec and intent IDs to lowercase for the branch name. The branch name must match `^(feat|fix|refactor|chore)/s[0-9]{4}-i[0-9]{4}$`.
-- For the first implementation of S0001 under I0001, use `feat/s0001-i0001`. If a later `fix` intent I0042 changes S0001 and S0002, use `fix/s0001-i0042` and `fix/s0002-i0042`.
-- Use the current checkout and preserve unrelated changes. Continue on the branch for the same pair. For a new pair, create the branch from the repository's integration branch. Use `main` as the base unless the repository specifies a different integration branch.
-- Follow the repository's rules for commits, pushes, and integration.
+- Usa **una rama por cada par spec–intent**. Si un intent cambia varias specs, usa una rama para cada spec.
+- Nombre: `<tipo-del-intent>/<id-spec>-<id-intent>`, con los IDs en minúsculas. El tipo es el campo `type` del intent. Expresión regular: `^(feat|fix|refactor|chore)/s[0-9]{4}-i[0-9]{4}$`.
+- Ejemplos: la primera implementación de S0001 con I0001 (`feat`) usa `feat/s0001-i0001`. Si después un intent `fix` I0042 cambia S0001 y S0002, usa `fix/s0001-i0042` y `fix/s0002-i0042`.
+- Trabaja en la rama actual y conserva los cambios que no son de este par. Si el par ya tiene rama, continúa en ella. Para un par nuevo, crea la rama desde la rama de integración del repositorio. La rama de integración es `main`, salvo que el repositorio diga otra cosa.
+- Sigue las reglas del repositorio para commits, push e integración.
 
-## 8. Feature verification
+## 8. Verificación de una funcionalidad
 
-Give the implementer the intent, the affected specs, and access to this procedure. The specs define the acceptance criteria. This procedure defines how to verify them.
+Dale al implementador el intent, las specs afectadas y este procedimiento. Las specs definen los criterios de aceptación. Este procedimiento define cómo se verifican.
 
-1. For a `feat` intent with `medium` or `high` impact, write or update one `.feature` file per affected criterion in `docs/specs/features/`. Use the qualified requirement ID and slug in the file name, such as `S0001R1.record-decision.feature`. Use the tags from section 6.
-2. Before implementation, identify each criterion that requires an interactive check. Confirm access to the target interface and name who will perform the check. For a link, activate it in the target interface and confirm which document opens. A non-interactive run can verify the response and destination path.
-3. Derive executable tests and harness evals from the Gherkin scenarios. Use the repository's test runner for deterministic behavior. Cover successful behavior, relevant boundary cases, and failures. Check preserved data when an operation can fail after a partial update.
-4. If the feature includes an agent skill, run an end-to-end eval in the target harness. Install the skill in a separate test project, invoke it through the harness, and check the result against the acceptance criteria. Use the same setup or copies of it for related scenarios. Record the prompts and the changes to the setup that reproduce the results.
-5. Record the verification results by qualified requirement ID. Select a criterion's checkbox after its checks pass. Record any check that could not run and leave its checkbox clear.
+1. Para un intent `feat` con impacto `medium` o `high`, escribe o actualiza **un `.feature` por cada criterio afectado**, antes de implementar, en la carpeta de su spec (sección 6). Usa el ID completo y el slug en el nombre y las etiquetas de la sección 6.
+2. Antes de implementar, identifica los criterios que requieren una comprobación interactiva. Confirma el acceso a la interfaz de destino y quién realizará la comprobación. Si el criterio requiere activar un enlace, comprueba su destino en esa interfaz. Una ejecución no interactiva puede verificar la respuesta y la ruta, pero no sustituye la interacción exigida.
+3. Deriva las pruebas ejecutables y las evaluaciones del harness de los escenarios Gherkin, cuando corresponda. Usa el ejecutor de pruebas del repositorio para el comportamiento determinista. Cubre el caso correcto, los casos límite relevantes y los fallos. Si una operación puede fallar a medias, comprueba que los datos se conservan. Identifica las pruebas mediante el ID completo del requisito en su nombre o atributos.
+4. Si la funcionalidad incluye una skill, haz una evaluación de principio a fin en el harness de destino. Instala la skill en un proyecto de prueba aparte, invócala desde el harness y compara el resultado con los criterios. Reutiliza la preparación y la ejecución cuando los escenarios lo permitan. Conserva los prompts, los cambios de preparación y los resultados necesarios para reproducir la evaluación, asociados a los IDs completos de los requisitos.
+5. Marca el checkbox de un criterio cuando todas sus comprobaciones pasan. Si alguna falla o no se pudo ejecutar, deja el checkbox sin marcar y anótalo por ID completo en el apartado Verificación del informe de la spec (sección 6).
 
-### Example for S0001
+### Granularidad de los archivos `.feature`
 
-- Use S0001 to test the one-file-per-criterion rule. Write four `.feature` files for R1–R4 in `feat/s0001-i0001` before writing the implementation. Use the existing file name convention and put one or more scenarios for the same criterion in each file.
-- Use Bun tests for the deterministic ingestion operations. Cover a new page, an existing page, repeated ingestion of the same source, a path with spaces, rejected paths, and an index write failure that preserves the source status.
-- Use one end-to-end eval to collect evidence for all four criteria. Copy `skills/ingest-source/` to `.agents/skills/ingest-source/` in a separate test project. Launch Codex CLI from that project's root. Ask `$ingest-source` to ingest `docs/decisions/Billing policy.md`.
-- Follow the index link to the page and the citation to the source. Verify the decision, the `Active` source status, and that the original file is unchanged. Record the results for `S0001R1` through `S0001R4`. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+Mantén un archivo por requisito. Reutiliza la preparación y las ejecuciones cuando sea posible. Conserva el límite de nueve requisitos por spec.
 
-### Review the S0001 pilot
+🧪 Evalúa la facilidad de navegación entre requisitos y archivos, y la repetición de preparación, acciones y resultados. Si para entender una acción y sus resultados hay que abrir varios archivos, valora agrupar requisitos con nombre en la spec y usar un `.feature` por grupo, con trazabilidad de cada escenario a los requisitos que verifica. Esta alternativa no forma parte todavía del modelo vigente.
 
-- Record how easy it is to find the `.feature` file from a requirement ID and to find the requirement from the file. Record where scenarios repeat setup, actions, or results.
-- Keep one file per criterion if the repetition is mainly in the setup and each file makes sense on its own. If readers must open several files to understand one action and its related results, consider defining named groups of criteria in the spec. Use each group's slug in its `.feature` file name and link the scenarios to the criteria they verify.
-- Keep the limit of nine criteria per spec. Use the number of criteria that the behavior needs.
+## 9. Cerrar un cambio de spec
 
-### Review the S0002 pilot
+1. **Revisa el diff** del par spec–intent. Comprueba que el código, la spec, los IDs de los requisitos y los `.feature` coinciden. Comprueba que el intent del ciclo es el último de `intent_ids`. Arregla los hallazgos. Si uno queda sin arreglar, o hay una desviación o un límite conocido, anótalo en el apartado Revisión del informe de la spec (sección 6). Las decisiones técnicas generales van al blueprint o a un ADR.
+2. **Verifica el estado final de la spec.** Ejecuta las pruebas, las comprobaciones de tipos y la compilación que correspondan. Para una skill, haz la evaluación de principio a fin en el harness de destino. Si el propio repositorio es un destino adecuado, prueba también la skill en él. Comprueba que la ejecución conserva los datos originales. No metas datos de prueba locales en la integración.
+3. **Anota lo que no salió bien.** Si todo pasa, basta con los checkboxes. Si un criterio falla o no se puede verificar, anótalo por ID completo en el informe de la spec, con el harness y la revisión o versión probada si importan. Enlaza el informe desde la sección Verificación de la spec. No borres las secciones de ciclos anteriores. Si una comprobación obligatoria falla o no se puede ejecutar, dilo y deja el cambio pendiente.
+4. **Cierra el ciclo.** En la rama de implementación, pon la spec en `closed` con `completed`. Para una spec descartada o reemplazada, usa la `resolution` de la sección 5. Si se reemplaza, enlaza la spec o el diseño nuevo. Cierra el intent con `completed` cuando todo su alcance está implementado y verificado. Si el intent afecta a varias specs, revísalas todas antes de cerrarlo.
+5. **Actualiza el CHANGELOG** si el cambio afecta a los usuarios: una entrada corta en `Unreleased`. Usa el `CHANGELOG.md` de la raíz del repositorio, o créalo con la primera entrada. Describe el efecto para el usuario. La evidencia se queda en la spec, en las pruebas y, si existe, en el informe de la spec.
+6. **Integra.** Revisa el diff de integración e informa de la evidencia y del trabajo pendiente. El código, el informe (si existe), el estado final de la spec y la entrada del CHANGELOG van en el mismo cambio. Sigue las reglas del repositorio para autorizar, hacer commit, push y merge. Después del merge, comprueba que los cambios están en la rama de integración.
 
-- The four `.feature` files shared one billing policy. The answer and the citation came from the same run and each result mapped to its own requirement. Keep one file per criterion. Reuse the setup and the run where the scenarios permit it.
-- Bun checked path resolution and rejected a junction that led outside the project. The Codex CLI eval checked what the agent reported from those results and from the source text. An early run included a link to a source that did not support the answer. The eval exposed the need to say when to leave a citation out.
-- The non-interactive CLI emitted the expected Markdown link. The acceptance criterion also required activation in the terminal. Add the interactive check to the verification plan before implementation so the required interface and verifier are available at closeout.
+## 10. Publicar una versión del producto
 
-## 9. Finalize a spec change
+Solo el producto tiene versión (SemVer). Las specs no tienen versión: sus ciclos se identifican por intent (sección 5).
 
-1. Review the diff for the spec and intent pair. Check that the implementation, spec, requirement IDs, and applicable `.feature` files agree. Check `intent_ids`.
-2. Verify the final revision. Run the applicable tests, type checks, and builds. For a skill, run the end-to-end eval in the target harness. If the repository is a suitable target, also test the skill in the repository itself. Confirm that the run preserves the original sources and keep local test data out of the integration changes.
-3. Record the results in the spec's Verification section by qualified requirement ID. Identify the revision or skill version tested and the harness used when applicable. Retain earlier results as historical evidence. If a required check fails or cannot run, report it and leave the change pending.
-4. On the implementation branch, set the verified spec revision to `closed` with resolution `completed`. For a discarded or replaced spec, use the resolution from section 5. For a replacement, link to the current spec or design. Close the intent as `completed` when its full scope has been implemented and verified. For an intent that affects several specs, check all of them before closing the intent.
-5. Add a short entry under `Unreleased` in the project changelog for changes that affect users. Use the existing changelog, or create `CHANGELOG.md` at the repository root for the first entry. Describe the effect on users. Keep verification evidence in the spec. At release, move the entries to a section for the product version.
-6. Review the integration diff and report the evidence and any remaining work. Include the implementation, verification evidence, final spec status, and applicable changelog entry in the same integration change. Follow the repository's rules for authorization, commits, pushes, and merges. After an authorized merge, verify that the expected changes are present on the integration branch and update the session notes.
-
-## 10. Release a product version
-
-1. Select the product version with SemVer. Use the project manifest as the source for this version if it has a version field. Check the version in the release files and lockfiles where applicable.
-2. Check that the release scope is integrated and that the version tag is available. Move the entries for this release from `Unreleased` to a dated version section in the changelog. Keep an `Unreleased` section for later changes. Use the version section to write the release notes.
-3. Run applicable tests, type checks, builds, and installation or end-to-end checks for the release candidate. Confirm that the release includes the expected files. Stop if a required check fails.
-4. With authorization to publish, commit the release changes on the integration branch. Create an annotated tag `v<version>` on that commit. Push the release commit and its tag to the approved remote.
-5. Publish the release from that tag on the project's hosting service. Publish separate packages or binaries only when they are part of the release scope. Verify the remote tag, its commit, and the published release. Record the result in the session notes. If publication fails after the tag is pushed, resume publication with the same tag.
+1. **Elige la versión** con SemVer. Si el proyecto tiene un manifiesto con versión, esa es la fuente. Comprueba la versión en los archivos de la release y en los lockfiles, si aplica.
+2. **Prepara las notas.** Comprueba que todo el alcance de la release está integrado y que el tag de la versión está libre. Mueve las entradas de `Unreleased` a una sección con la versión y la fecha. Deja una sección `Unreleased` vacía para los cambios siguientes. Esa sección es la base de las notas de la release.
+3. **Verifica el candidato.** Ejecuta las pruebas, las comprobaciones de tipos, la compilación y las comprobaciones de instalación o de principio a fin que correspondan. Comprueba que la release incluye los archivos esperados. Para si una comprobación obligatoria falla.
+4. **Crea el tag.** Con autorización para publicar, haz commit de los cambios de la release en la rama de integración. Crea un tag anotado `v<versión>` en ese commit. Haz push del commit y del tag al remoto aprobado.
+5. **Publica** la release desde ese tag en el servicio de alojamiento del proyecto. Publica paquetes o binarios solo si son parte de la release. Comprueba el tag remoto, su commit y la release publicada. Si la publicación falla después del push del tag, reintenta con el mismo tag.
 
 ## Abierto
 
 - [ ] 🧪 Spec → `.feature` 0..N: ¿qué pasa si una spec agrupa `.feature` que no salen de un requisito EARS?
-- [ ] Desglose y plantilla de cada documento. Automatizar la verificación mediante una skill.
+- [ ] 🧪 Validar la granularidad de los archivos `.feature` y valorar la agrupación de requisitos (sección 8).
+- [ ] Plantilla de cada documento. Automatizar la verificación con una skill.
