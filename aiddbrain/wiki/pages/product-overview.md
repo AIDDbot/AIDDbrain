@@ -14,3 +14,5 @@ AIDDbrain uses skills to maintain a local Markdown wiki from project documents. 
 3. Use `answer-from-wiki` to ask a question. Follow the citation to verify the answer in the original document.
 
 See the [AIDDbrain README](../../../README.md) for the current workflow and the [product roadmap](../../../ROADMAP.md) for planned wiki review, explainers, and the Explorer.
+
+Use the README documentation table to find the Playbook for development in this repository.

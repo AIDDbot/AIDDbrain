@@ -8,7 +8,7 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se añadió el Playbook de AIDDbrain y se enlazó desde AGENTS.md y README.md.
+- Se indexaron seis fuentes de documentación en la wiki. Se completó la instalación local de las tres skills y pasaron las 21 pruebas.
 
 NEXT
 ----
