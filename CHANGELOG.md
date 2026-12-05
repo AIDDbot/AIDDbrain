@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.5.2 - 2026-12-05
+
+### Documentation
+
+- Explain how to keep the wiki current when an active source changes.
+- Adopt the alpha spec-driven development process for AIDDbrain contributors.
+
 ## 0.5.1 - 2026-12-04
 
 ### Added
