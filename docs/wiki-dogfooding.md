@@ -14,4 +14,4 @@ On 2026-12-04, Codex CLI 0.174.0 ran the v0.5.1 skills on the AIDDbrain reposito
 
 We asked Codex CLI to scan the repository root against v0.5.1 with the default workflow. The scan found README.md as the only changed active source. Ingestion revised the existing Product Overview page. The source stayed Active, and its content, the source register, and the index stayed unchanged during ingestion. The query script resolved both citations on the revised page to their original documents.
 
-This run verified the active-source update in [milestone 2](../ROADMAP.md). The scan test and the [S0003 verification](specs/S0003.scan-sources.spec.md#results-for-i0005-2026-12-04) cover the exclusion of closed sources. Both checks passed with the existing skills.
+This run verified the active-source update in [milestone 2](../ROADMAP.md). The scan test and the [S0003 verification](specs/S0003.scan-sources/S0003.scan-sources.spec.md#results-for-i0005-2026-12-04) cover the exclusion of closed sources. Both checks passed with the existing skills.
